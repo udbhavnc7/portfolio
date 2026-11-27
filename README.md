@@ -41,7 +41,9 @@ bun run typecheck  # tsc --noEmit
 
 The site is a static SPA: `dist/` deploys as-is to Vercel, Netlify or GitHub Pages. Any
 host needs an SPA rewrite of unknown paths to `index.html` so `/Projects` and the other
-routes resolve on a hard refresh.
+routes resolve on a hard refresh. Vercel reads the committed `vercel.json`, which rewrites
+extension-less paths to `index.html` and leaves hashed assets, the resume PDF and
+`favicon.svg` alone. On another host, reproduce that rule in its own config.
 
 ## Placeholders still to replace
 
