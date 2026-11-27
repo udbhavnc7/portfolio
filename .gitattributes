@@ -1,0 +1,12 @@
+# Normalise line endings in the repo, but keep binary assets byte-for-byte.
+* text=auto eol=lf
+
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary

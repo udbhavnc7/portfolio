@@ -1,0 +1,253 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Github, Sparkles } from "lucide-react";
+import { profile } from "../data/content";
+import {
+  MONTHS,
+  contributionText,
+  type ContributionDay as Day,
+} from "../lib/contributions";
+import ContributionCity from "./ContributionCity";
+
+const CELL = 10;
+const GAP = 3;
+const STEP = CELL + GAP;
+
+const LEVEL_COLORS = [
+  "rgba(245,236,228,0.12)",
+  "rgba(212,175,122,0.24)",
+  "rgba(212,175,122,0.46)",
+  "rgba(212,175,122,0.72)",
+  "#e8d4a0",
+];
+
+export default function ContributionGraph() {
+  const [days, setDays] = useState<Day[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [iso, setIso] = useState(false);
+  const [hover, setHover] = useState<{ x: number; y: number; text: string } | null>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`https://github-contributions-api.jogruber.de/v4/${profile.githubUser}?y=last`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("bad response"))))
+      .then((data: { contributions: Day[] }) => {
+        if (!cancelled) setDays(data.contributions);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const { weeks, monthLabels, total } = useMemo(() => {
+    if (!days)
+      return {
+        weeks: [] as (Day | null)[][],
+        monthLabels: [] as { label: string; left: number }[],
+        total: 0,
+      };
+
+    // pad the leading week so day 0 sits on Sunday
+    const firstDay = new Date(days[0].date + "T00:00:00").getDay();
+    const padded: (Day | null)[] = [...Array(firstDay).fill(null), ...days];
+
+    const weekRows: (Day | null)[][] = [];
+    for (let i = 0; i < padded.length; i += 7) {
+      weekRows.push(padded.slice(i, i + 7));
+    }
+
+    const labels: { label: string; left: number }[] = [];
+    let lastMonth = -1;
+    weekRows.forEach((week, i) => {
+      const first = week.find(Boolean);
+      if (!first) return;
+      const month = new Date(first.date + "T00:00:00").getMonth();
+      if (month !== lastMonth && i < weekRows.length - 1) {
+        labels.push({ label: MONTHS[month], left: i * STEP });
+        lastMonth = month;
+      }
+    });
+
+    return {
+      weeks: weekRows,
+      monthLabels: labels,
+      total: days.reduce((sum, d) => sum + d.count, 0),
+    };
+  }, [days]);
+
+  const width = weeks.length * STEP;
+
+  // keep the tooltip inside the card, however far the chart scrolls
+  const placeHover = (x: number, y: number, text: string) => {
+    const cardWidth = wrapRef.current?.getBoundingClientRect().width ?? 0;
+    const limit = Math.max(cardWidth - 60, 60);
+    setHover({ x: Math.min(Math.max(x, 60), limit), y, text });
+  };
+
+  const hoverFromCursor = (h: { clientX: number; clientY: number; text: string } | null) => {
+    if (!h) return setHover(null);
+    const rect = wrapRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    placeHover(h.clientX - rect.left, h.clientY - rect.top - 10, h.text);
+  };
+
+  // a tap pins a tower's tooltip on touch screens; tapping elsewhere dismisses it
+  useEffect(() => {
+    if (!hover) return;
+    const dismiss = (e: PointerEvent) => {
+      if (!(e.target as Element).closest?.("[data-city-tower], [data-contrib-cell]"))
+        setHover(null);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [hover]);
+
+  const hoverFromCell = (el: Element, day: Day) => {
+    const rect = el.getBoundingClientRect();
+    const parent = wrapRef.current?.getBoundingClientRect();
+    if (!parent) return;
+    placeHover(
+      rect.left - parent.left + CELL / 2,
+      rect.top - parent.top - 8,
+      contributionText(day),
+    );
+  };
+
+  return (
+    <div className="relative w-full select-none" ref={wrapRef}>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <p className="font-sans text-[13px] text-[#8d8577]">
+          My activity on <span className="font-semibold text-[#e9e3d5]">GitHub</span>.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            setHover(null);
+            setIso((v) => !v);
+          }}
+          className="group flex flex-shrink-0 items-center gap-1.5 rounded-full border border-[rgba(212,175,122,0.25)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#a89f8f] transition-colors hover:border-[#d4af7a] hover:text-[#d4af7a]"
+          aria-pressed={iso}
+        >
+          <Sparkles className="h-3 w-3" />
+          {iso ? "Flat view" : "3D city"}
+        </button>
+      </div>
+
+      {failed && (
+        <div className="rounded-xl border border-[rgba(212,175,122,0.16)] p-4">
+          <p className="font-sans text-xs text-[#a89f8f]">
+            Live contribution data couldn&apos;t be loaded right now.
+          </p>
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#d4af7a] hover:underline"
+          >
+            <Github className="h-3.5 w-3.5" /> See activity on GitHub
+          </a>
+        </div>
+      )}
+
+      {!failed && !days && (
+        <div className="flex items-end gap-[3px]" aria-hidden="true">
+          {Array.from({ length: 40 }).map((_, i) => (
+            <div
+              key={i}
+              className="animate-pulse rounded-[2px]"
+              style={{
+                width: CELL,
+                height: 7 * STEP,
+                background: "rgba(245,236,228,0.05)",
+              }}
+            />
+          ))}
+        </div>
+      )}
+
+      {days && (
+        <>
+          {iso ? (
+            <ContributionCity weeks={weeks} onHover={hoverFromCursor} />
+          ) : (
+            <div className="overflow-x-auto pb-1">
+              <div className="min-w-max">
+                <div className="relative mb-[10px] h-[15px]" style={{ width }}>
+                  {monthLabels.map((label, i) => (
+                    <span
+                      key={`${label.label}-${i}`}
+                      className="absolute top-0 whitespace-nowrap font-mono text-[10px] leading-none text-[#7a7264]"
+                      style={{ left: label.left }}
+                    >
+                      {label.label}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex w-max gap-[3px]">
+                  {weeks.map((week, wi) => (
+                    <div key={wi} className="flex flex-col gap-[3px]">
+                      {Array.from({ length: 7 }).map((_, di) => {
+                        const day = week[di];
+                        if (!day) {
+                          return <div key={di} style={{ width: CELL, height: CELL }} />;
+                        }
+                        return (
+                          <div
+                            key={day.date}
+                            data-contrib-cell=""
+                            className="contrib-cell rounded-[2px] transition-colors duration-200 hover:ring-1 hover:ring-[#e8d4a0]"
+                            style={{
+                              width: CELL,
+                              height: CELL,
+                              background: LEVEL_COLORS[Math.min(day.level, 4)],
+                            }}
+                            onMouseEnter={(e) => hoverFromCell(e.currentTarget, day)}
+                            onMouseLeave={() => setHover(null)}
+                            onPointerDown={(e) => {
+                              if (e.pointerType !== "mouse") hoverFromCell(e.currentTarget, day);
+                            }}
+                          />
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+            <p className="font-mono text-[10px] text-[#7a7264]">
+              <span className="text-[#e9e3d5]">{total.toLocaleString()}</span> contributions
+              in the last year
+            </p>
+            <div className="flex items-center gap-1.5">
+              <span className="font-mono text-[10px] text-[#7a7264]">Less</span>
+              {LEVEL_COLORS.map((color, i) => (
+                <span
+                  key={i}
+                  className="rounded-[2px]"
+                  style={{ width: CELL, height: CELL, background: color }}
+                />
+              ))}
+              <span className="font-mono text-[10px] text-[#7a7264]">More</span>
+            </div>
+          </div>
+
+          {hover && (
+            <div
+              className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md border border-[rgba(212,175,122,0.3)] px-2 py-1 font-mono text-[10px] text-[#e9e3d5]"
+              style={{ left: hover.x, top: hover.y, background: "#0f0d0b" }}
+            >
+              {hover.text}
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}

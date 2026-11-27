@@ -1,0 +1,195 @@
+import { useState } from "react";
+import { Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
+import { profile } from "../data/content";
+import Reveal from "./Reveal";
+
+const inputClass =
+  "w-full border-b border-[rgba(212,175,122,0.22)] bg-transparent py-3 font-sans text-sm text-[#e9e3d5] placeholder:text-[#6d6558] outline-none transition-colors duration-300 focus:border-[#d4af7a]";
+
+const labelClass =
+  "font-playfair text-[10px] uppercase tracking-[0.22em] text-[#a86b3d]";
+
+export default function Contact() {
+  const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
+  const [sent, setSent] = useState(false);
+
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const subject = `Portfolio enquiry from ${form.name || "someone"}`;
+    const body = [
+      `Name: ${form.name}`,
+      form.phone ? `Phone: ${form.phone}` : "",
+      `Email: ${form.email}`,
+      "",
+      form.message,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  };
+
+  return (
+    <section id="contact" className="relative overflow-hidden px-6 py-16 md:px-16 md:py-24">
+      <div
+        className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full"
+        style={{
+          background: "radial-gradient(circle, rgba(168,107,61,0.14), transparent 70%)",
+        }}
+      />
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 md:gap-16">
+        {/* left: big display type */}
+        <div>
+          <span className="eyebrow">Contact</span>
+          <div className="mt-4 hidden flex-col md:flex">
+            {["LET'S", "GET IN", "TOUCH"].map((word, i) => (
+              <h2
+                key={word}
+                className="font-playfair gold-text leading-[0.95]"
+                style={{
+                  fontSize: "clamp(2.6rem, 5.2vw, 4.4rem)",
+                  marginLeft: i === 1 ? "0.9rem" : i === 2 ? "0.3rem" : 0,
+                }}
+              >
+                {word}
+              </h2>
+            ))}
+          </div>
+
+          <h2 className="font-playfair section-title mt-3 text-3xl md:hidden">
+            Let&apos;s work together
+          </h2>
+
+          <p className="font-playfair mt-6 text-lg italic text-[#f7f2e7] md:mt-8 md:text-xl">
+            Have a project in mind? Send me a message.
+          </p>
+
+          <div className="mt-8 space-y-3 border-t border-[rgba(212,175,122,0.16)] pt-6">
+            <a
+              href={`mailto:${profile.email}`}
+              className="flex items-center gap-2.5 font-mono text-[11px] tracking-wide text-[#c4bcae] transition-colors hover:text-[#d4af7a]"
+            >
+              <Mail className="h-3.5 w-3.5 text-[#d4af7a]" />
+              {profile.email}
+            </a>
+            <a
+              href={`tel:${profile.phone.replace(/\s/g, "")}`}
+              className="flex items-center gap-2.5 font-mono text-[11px] tracking-wide text-[#c4bcae] transition-colors hover:text-[#d4af7a]"
+            >
+              <Phone className="h-3.5 w-3.5 text-[#d4af7a]" />
+              {profile.phone}
+            </a>
+            <p className="flex items-center gap-2.5 font-mono text-[11px] tracking-wide text-[#c4bcae]">
+              <MapPin className="h-3.5 w-3.5 text-[#d4af7a]" />
+              {profile.location} · available for remote work
+            </p>
+          </div>
+
+          <p className="font-playfair mt-8 text-[10px] uppercase tracking-[0.25em] text-[#a86b3d]">
+            Elsewhere
+          </p>
+          <div className="mt-4 flex gap-3">
+            {[
+              { href: profile.github, label: "GitHub", Icon: Github },
+              { href: profile.linkedin, label: "LinkedIn", Icon: Linkedin },
+              { href: `mailto:${profile.email}`, label: "Email", Icon: Mail },
+            ].map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(212,175,122,0.22)] text-[#e9e3d5] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4af7a] hover:text-[#d4af7a]"
+              >
+                <Icon className="h-3.5 w-3.5" />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* right: form */}
+        <Reveal>
+          <form onSubmit={onSubmit} className="space-y-7">
+            <div>
+              <label className={labelClass} htmlFor="name">
+                Full Name
+              </label>
+              <input
+                id="name"
+                required
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                placeholder="Your name"
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="phone">
+                Phone
+              </label>
+              <input
+                id="phone"
+                value={form.phone}
+                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                placeholder="Optional"
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="email">
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                required
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                placeholder="you@example.com"
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="message">
+                Message
+              </label>
+              <textarea
+                id="message"
+                required
+                rows={3}
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                placeholder="Tell me about the project"
+                className={`${inputClass} resize-none`}
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="font-playfair group inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#0f0d0b] transition-all duration-300 hover:brightness-110"
+              style={{
+                background: "linear-gradient(135deg,#e8d4a0,#d4af7a)",
+                boxShadow: "0 10px 30px rgba(212,175,122,0.25)",
+              }}
+            >
+              Send message
+              <Send className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </button>
+
+            <p className="font-sans text-[11px] text-[#7a7264]">
+              {sent
+                ? "Your email client should open with the message ready to send."
+                : "I typically respond within 24 hours."}
+            </p>
+
+            <p className="font-rochester text-2xl text-[#d4af7a]">{profile.name}</p>
+          </form>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
