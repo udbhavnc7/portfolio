@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ArrowUpRight, Github, Play, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Github, Play } from "lucide-react";
 import { projects, type Project } from "../data/content";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
@@ -162,11 +163,16 @@ export default function Projects() {
   return (
     <section id="projects" className="relative overflow-visible px-6 py-16 md:px-16 md:py-24">
       <div className="relative z-10 mx-auto max-w-7xl">
-        <SectionHeading
-          eyebrow="Selected Work"
-          title="Projects I've built"
-          className="mb-14"
-        />
+        <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading eyebrow="Selected Work" title="Projects I've built" />
+          <Link
+            to="/Projects"
+            className="group inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#d4af7a]"
+          >
+            All projects
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </Link>
+        </div>
 
         <div className="flex flex-col gap-20 md:gap-32">
           {projects.map((project, index) => (
@@ -224,5 +230,3 @@ export function useProjectFilters() {
     active === "All" ? projects : projects.filter((p) => p.category === active);
   return { categories, active, setActive, filtered };
 }
-
-export { Sparkles };

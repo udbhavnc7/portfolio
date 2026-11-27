@@ -100,7 +100,7 @@ export function RepoCard({ repo }: { repo: Repo }) {
 type Props = { showHeading?: boolean; limit?: number };
 
 export default function CodeChronicles({ showHeading = true, limit = 3 }: Props) {
-  const repos = useRepos(limit === 3 ? 6 : 12);
+  const repos = useRepos(Math.max(6, limit));
   const shown = repos.slice(0, limit);
 
   return (

@@ -43,7 +43,7 @@ export default function ContributionGraph() {
   }, []);
 
   const { weeks, monthLabels, total } = useMemo(() => {
-    if (!days)
+    if (!days || days.length === 0)
       return {
         weeks: [] as (Day | null)[][],
         monthLabels: [] as { label: string; left: number }[],
@@ -153,7 +153,7 @@ export default function ContributionGraph() {
       )}
 
       {!failed && !days && (
-        <div className="flex items-end gap-[3px]" aria-hidden="true">
+        <div className="flex items-end gap-[3px] overflow-hidden" aria-hidden="true">
           {Array.from({ length: 40 }).map((_, i) => (
             <div
               key={i}

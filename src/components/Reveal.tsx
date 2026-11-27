@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 type Props = {
   children: ReactNode;
@@ -19,49 +19,29 @@ export default function Reveal({ children, delay = 0, className = "", as = "div"
     const el = ref.current;
     if (!el) return;
 
-    const inView = () => {
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      return rect.top < vh * 0.95 && rect.bottom > 0;
-    };
+    const show = () => el.classList.add("is-visible");
 
-    if (inView()) {
-      el.classList.add("is-visible");
+    // already on screen? reveal immediately so nothing waits on an observer
+    const rect = el.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    if (rect.top < vh * 0.95 && rect.bottom > 0) {
+      show();
       return;
     }
 
-    const onScroll = () => {
-      if (inView()) {
-        el.classList.add("is-visible");
-        window.removeEventListener("scroll", onScroll);
-        window.removeEventListener("resize", onScroll);
-      }
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-
-    let io: IntersectionObserver | null = null;
-    if (typeof IntersectionObserver !== "undefined") {
-      io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              el.classList.add("is-visible");
-              io?.disconnect();
-            }
-          });
-        },
-        { threshold: 0.1, rootMargin: "0px 0px -60px 0px" }
-      );
-      io.observe(el);
-    }
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      io?.disconnect();
-    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            show();
+            io.disconnect();
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -60px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   const Tag = as as "div";

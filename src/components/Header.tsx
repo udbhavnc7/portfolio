@@ -29,6 +29,26 @@ export default function Header() {
     };
   }, [menuOpen]);
 
+  // Escape closes whichever overlay is open; a click away closes the dropdown
+  useEffect(() => {
+    if (!menuOpen && !moreOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setMoreOpen(false);
+      }
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!(e.target as Element).closest?.("[data-more]")) setMoreOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [menuOpen, moreOpen]);
+
   // highlight the section currently in view (home page only)
   useEffect(() => {
     if (location.pathname !== "/") return;
@@ -114,7 +134,7 @@ export default function Header() {
               </Link>
             ))}
 
-            <div className="relative">
+            <div className="relative" data-more="">
               <button
                 type="button"
                 onClick={() => setMoreOpen((v) => !v)}
@@ -182,7 +202,7 @@ export default function Header() {
       {/* mobile menu */}
       <div
         className={`fixed inset-0 z-[60] transition-all duration-500 md:hidden ${
-          menuOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+          menuOpen ? "pointer-events-auto visible opacity-100" : "pointer-events-none invisible opacity-0"
         }`}
         style={{ background: "rgba(18,16,14,0.97)" }}
       >

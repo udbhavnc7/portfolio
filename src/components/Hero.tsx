@@ -40,7 +40,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="hero-grain relative flex min-h-screen items-center overflow-hidden px-6 pb-20 pt-32 md:px-16"
+      className="hero-grain relative flex min-h-svh items-center overflow-hidden px-6 pb-20 pt-32 md:px-16"
     >
       {/* ambient glows */}
       <div

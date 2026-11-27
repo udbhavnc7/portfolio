@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowRight, Globe2, Mail, Sparkles } from "lucide-react";
 import { about, marqueeRows, profile } from "../data/content";
 import Reveal from "./Reveal";
@@ -76,13 +77,13 @@ export default function About() {
             </Reveal>
           </div>
           <Reveal delay={140}>
-            <a
-              href="#projects"
+            <Link
+              to="/About"
               className="group inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#d4af7a]"
             >
               About Me
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
+            </Link>
           </Reveal>
         </div>
 

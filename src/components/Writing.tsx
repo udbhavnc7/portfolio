@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { journal } from "../data/content";
 import Reveal from "./Reveal";
@@ -47,13 +48,13 @@ export default function Writing() {
             </Reveal>
           </div>
           <Reveal delay={90}>
-            <a
-              href="/blogs"
+            <Link
+              to="/blogs"
               className="group hidden items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#d4af7a] sm:inline-flex"
             >
               View More
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
+            </Link>
           </Reveal>
         </div>
 
