@@ -19,8 +19,10 @@ hover and on tap.
 - **Tailwind CSS v4** (via `@tailwindcss/vite`), design tokens and keyframes in `src/index.css`
 - **react-router-dom 6** for `/`, `/About`, `/Projects`, `/codechronicles`, `/blogs`
 - **lucide-react** for icons
-- Contribution data from the public `github-contributions-api.jogruber.de` endpoint, with a
-  baked-in fallback so the section never renders empty
+- Contribution data proxied from GitHub's own profile calendar by `api/contributions.js`
+  (a Vercel function with a one-minute cache), falling back to the public
+  `github-contributions-api.jogruber.de` mirror and then a baked-in snapshot, so the section
+  never renders empty
 - Fonts loaded from Google Fonts in `index.html`; no other runtime services
 
 All copy — profile, About, projects, skills, education, experience, certifications,
@@ -64,8 +66,13 @@ extension-less paths to `index.html` and leaves hashed assets, the resume PDF an
 
 ## Notes
 
-- Contribution data is fetched at runtime; if the API is unreachable the graph falls back
-  to a short static list of repositories.
+- Contribution data is fetched at runtime, so the graph never needs a rebuild. `api/contributions.js`
+  serves GitHub's calendar from `/api/contributions` with a 60-second cache, which is what makes a
+  fresh push show up within a minute or two of GitHub updating the profile. A host that cannot run
+  functions (GitHub Pages, a bare `dist/` upload) simply 404s that path and the page falls back to
+  the public mirror.
+- A page left open refreshes its contribution data when the tab becomes visible and every five
+  minutes, so an old tab never shows a stale city.
 - Contact form submits through a `mailto:` link, then offers an "Open in Gmail" compose link and a
   copy-address button for visitors whose device has no mail app — there is no backend.
 - The header "Hire Me" button jumps to that contact section rather than opening a mail client.

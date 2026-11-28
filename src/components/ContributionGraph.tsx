@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Github, Sparkles } from "lucide-react";
 import { profile } from "../data/content";
 import {
@@ -20,27 +20,66 @@ const LEVEL_COLORS = [
   "#e8d4a0",
 ];
 
+/**
+ * GitHub's own calendar through the companion function first (a minute of cache
+ * at most), then the public mirror if the function is unreachable — a local
+ * dev server without the function, or a host that only serves static files.
+ */
+const SOURCES = [
+  `/api/contributions?user=${profile.githubUser}`,
+  `https://github-contributions-api.jogruber.de/v4/${profile.githubUser}?y=last`,
+];
+
+/** Refresh a long-lived tab so new commits show up without a reload. */
+const REFRESH_MS = 5 * 60 * 1000;
+
 export default function ContributionGraph() {
   const [days, setDays] = useState<Day[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [iso, setIso] = useState(false);
   const [hover, setHover] = useState<{ x: number; y: number; text: string } | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const loaded = useRef(false);
+  const request = useRef(0);
+
+  const load = useCallback(async () => {
+    const id = ++request.current;
+
+    for (const url of SOURCES) {
+      try {
+        const response = await fetch(url, { cache: "no-store" });
+        if (!response.ok) continue;
+        const data: { contributions?: Day[] } = await response.json();
+        if (id !== request.current) return;
+        if (data.contributions?.length) {
+          loaded.current = true;
+          setDays(data.contributions);
+          setFailed(false);
+          return;
+        }
+      } catch {
+        // try the next source
+      }
+    }
+
+    if (id === request.current && !loaded.current) setFailed(true);
+  }, []);
 
   useEffect(() => {
-    let cancelled = false;
-    fetch(`https://github-contributions-api.jogruber.de/v4/${profile.githubUser}?y=last`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("bad response"))))
-      .then((data: { contributions: Day[] }) => {
-        if (!cancelled) setDays(data.contributions);
-      })
-      .catch(() => {
-        if (!cancelled) setFailed(true);
-      });
-    return () => {
-      cancelled = true;
+    void load();
+  }, [load]);
+
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === "visible") void load();
     };
-  }, []);
+    document.addEventListener("visibilitychange", refresh);
+    const timer = window.setInterval(refresh, REFRESH_MS);
+    return () => {
+      document.removeEventListener("visibilitychange", refresh);
+      window.clearInterval(timer);
+    };
+  }, [load]);
 
   const { weeks, monthLabels, total } = useMemo(() => {
     if (!days || days.length === 0)
