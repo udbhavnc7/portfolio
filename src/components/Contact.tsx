@@ -9,26 +9,45 @@ const inputClass =
 const labelClass =
   "font-playfair text-[10px] uppercase tracking-[0.22em] text-[#a86b3d]";
 
+const actionClass =
+  "font-playfair rounded-full border border-[rgba(212,175,122,0.4)] px-4 py-2 text-[10px] uppercase tracking-[0.14em] text-[#d4af7a] transition-colors hover:bg-[rgba(212,175,122,0.12)]";
+
+type Form = { name: string; phone: string; email: string; message: string };
+
+/** Encoded `subject`/`body` pair for the enquiry, shared by mailto: and Gmail compose. */
+function enquiryQuery(form: Form) {
+  const subject = `Portfolio enquiry from ${form.name || "someone"}`;
+  const body = [
+    `Name: ${form.name}`,
+    form.phone ? `Phone: ${form.phone}` : "",
+    `Email: ${form.email}`,
+    "",
+    form.message,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  return `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
+  const [form, setForm] = useState<Form>({ name: "", phone: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = `Portfolio enquiry from ${form.name || "someone"}`;
-    const body = [
-      `Name: ${form.name}`,
-      form.phone ? `Phone: ${form.phone}` : "",
-      `Email: ${form.email}`,
-      "",
-      form.message,
-    ]
-      .filter(Boolean)
-      .join("\n");
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
     setSent(true);
+    setCopied(false);
+    window.location.href = `mailto:${profile.email}?${enquiryQuery(form)}`;
+  };
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
@@ -180,11 +199,43 @@ export default function Contact() {
               <Send className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
             </button>
 
-            <p className="font-sans text-[11px] text-[#7a7264]">
-              {sent
-                ? "Your email client should open with the message ready to send."
-                : "I typically respond within 24 hours."}
-            </p>
+            {sent ? (
+              <div
+                role="status"
+                className="rounded-2xl border p-4"
+                style={{
+                  borderColor: "rgba(212,175,122,0.22)",
+                  background: "rgba(212,175,122,0.05)",
+                }}
+              >
+                <p className="font-sans text-[11px] leading-relaxed text-[#a89f8f]">
+                  Your mail app should be opening with the message ready to send. If nothing
+                  happened, your device has no mail app set up — use one of these instead:
+                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <a
+                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+                      profile.email
+                    )}&${enquiryQuery(form)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={actionClass}
+                  >
+                    Open in Gmail
+                  </a>
+                  <button type="button" onClick={copyEmail} className={actionClass}>
+                    {copied ? "Email copied" : "Copy email address"}
+                  </button>
+                </div>
+                <p className="mt-3 font-mono text-[11px] text-[#c4bcae] select-all">
+                  {profile.email}
+                </p>
+              </div>
+            ) : (
+              <p className="font-sans text-[11px] text-[#7a7264]">
+                I typically respond within 24 hours.
+              </p>
+            )}
 
             <p className="font-rochester text-2xl text-[#d4af7a]">{profile.name}</p>
           </form>

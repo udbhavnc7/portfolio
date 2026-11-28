@@ -73,6 +73,18 @@ export default function Header() {
     return location.pathname === "/" && active === hash;
   };
 
+  // Same URL means the router does not navigate and the page does not move,
+  // so a section link clicked twice would feel dead. Scroll it ourselves.
+  const jumpTo = (to: string, close?: () => void) => (e: React.MouseEvent) => {
+    close?.();
+    const hash = to.split("#")[1];
+    if (!hash || location.pathname !== "/" || location.hash !== `#${hash}`) return;
+    const el = document.getElementById(hash);
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <header className="fixed top-0 left-0 z-50 w-full px-4 pt-4 sm:px-6">
       <div
@@ -119,6 +131,7 @@ export default function Header() {
               <Link
                 key={link.label}
                 to={link.to}
+                onClick={jumpTo(link.to)}
                 className={`font-playfair rounded-full px-4 py-2 text-[13px] uppercase tracking-[0.12em] transition-all duration-300 ${
                   isActive(link.to)
                     ? "text-[#d4af7a]"
@@ -162,7 +175,7 @@ export default function Header() {
                     <Link
                       key={item.label}
                       to={item.to}
-                      onClick={() => setMoreOpen(false)}
+                      onClick={jumpTo(item.to, () => setMoreOpen(false))}
                       className="font-playfair block rounded-xl px-4 py-2.5 text-[12px] uppercase tracking-[0.14em] text-[#c4bcae] transition-colors duration-200 hover:bg-[rgba(212,175,122,0.1)] hover:text-[#d4af7a]"
                     >
                       {item.label}
@@ -173,8 +186,9 @@ export default function Header() {
             </div>
           </nav>
 
-          <a
-            href={`mailto:${profile.email}?subject=Let's%20work%20together`}
+          <Link
+            to="/#contact"
+            onClick={jumpTo("/#contact")}
             className="font-playfair rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#0f0d0b] transition-all duration-300 hover:brightness-110 sm:px-5 sm:py-2.5 sm:text-sm"
             style={{
               background: "linear-gradient(135deg, #e8d4a0 0%, #d4af7a 100%)",
@@ -182,7 +196,7 @@ export default function Header() {
             }}
           >
             Hire Me
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -224,7 +238,7 @@ export default function Header() {
             <Link
               key={`${link.label}-${i}`}
               to={link.to}
-              onClick={() => setMenuOpen(false)}
+              onClick={jumpTo(link.to, () => setMenuOpen(false))}
               className="font-playfair border-b border-[rgba(212,175,122,0.12)] py-4 text-2xl text-[#f5ece4] transition-colors hover:text-[#d4af7a]"
             >
               {link.label}

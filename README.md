@@ -66,4 +66,6 @@ extension-less paths to `index.html` and leaves hashed assets, the resume PDF an
 
 - Contribution data is fetched at runtime; if the API is unreachable the graph falls back
   to a short static list of repositories.
-- Contact form submits through a `mailto:` link — there is no backend.
+- Contact form submits through a `mailto:` link, then offers an "Open in Gmail" compose link and a
+  copy-address button for visitors whose device has no mail app — there is no backend.
+- The header "Hire Me" button jumps to that contact section rather than opening a mail client.
