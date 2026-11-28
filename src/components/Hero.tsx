@@ -90,7 +90,7 @@ export default function Hero() {
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
             <a
-              href={profile.resume}
+              href={`${import.meta.env.BASE_URL}${profile.resume.replace(/^\//, "")}`}
               download
               className="font-playfair inline-flex items-center gap-2 rounded-full border border-[rgba(212,175,122,0.4)] px-6 py-3 text-sm uppercase tracking-[0.08em] text-[#d4af7a] transition-all duration-300 hover:border-[#d4af7a] hover:bg-[rgba(212,175,122,0.07)]"
             >

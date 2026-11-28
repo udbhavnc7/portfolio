@@ -29,9 +29,13 @@ function ScrollManager() {
   return null;
 }
 
+/** "/portfolio/" on GitHub Pages, "/" everywhere else. */
+const BASENAME = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+
 export default function App() {
   return (
     <BrowserRouter
+      basename={BASENAME}
       future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
     >
       <ScrollManager />

@@ -1,0 +1,55 @@
+name: Deploy to GitHub Pages
+
+# The project site is served from https://udbhavnc7.github.io/portfolio/, so the
+# build runs as `npm run build:pages` and reads .env.pages: base /portfolio/ and
+# VITE_STATIC_HOSTING, which skips the /api function Pages cannot run (the graph
+# then reads the public mirror).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm install --no-audit --no-fund
+
+      - run: npm test
+
+      - run: npm run build:pages
+
+      # Pages answers unknown paths with 404.html, so a hard refresh on
+      # /portfolio/Projects loads the app, which routes to the right page.
+      - run: cp dist/index.html dist/404.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

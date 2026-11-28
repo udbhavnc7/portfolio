@@ -39,13 +39,30 @@ bun run dev        # dev server on http://127.0.0.1:5173
 bun run build      # production build into dist/
 bun run preview    # serve the built output
 bun run typecheck  # tsc --noEmit
+bun run test       # offline parser check (node --test tests/)
 ```
+
+For a GitHub-Pages-shaped build, run `bun run build:pages`: it reads the committed
+`.env.pages` (base `/portfolio/`, plus `VITE_STATIC_HOSTING`).
 
 The site is a static SPA: `dist/` deploys as-is to Vercel, Netlify or GitHub Pages. Any
 host needs an SPA rewrite of unknown paths to `index.html` so `/Projects` and the other
 routes resolve on a hard refresh. Vercel reads the committed `vercel.json`, which rewrites
 extension-less paths to `index.html` and leaves hashed assets, the resume PDF and
 `favicon.svg` alone. On another host, reproduce that rule in its own config.
+
+## Deploying
+
+- **GitHub Pages** — `.github/workflows/pages.yml` builds on every push to `main` with
+  `npm run build:pages` (base `/portfolio/`, `VITE_STATIC_HOSTING` from `.env.pages`),
+  copies `dist/index.html` to `dist/404.html` so a refresh on `/portfolio/Projects` still
+  loads the app, and publishes to `https://udbhavnc7.github.io/portfolio/`. Turn it on once
+  under Settings → Pages → Source: **GitHub Actions**. Pages runs no functions, so that
+  build skips `/api/contributions` and reads the public mirror directly (see Notes).
+- **Vercel** — the repo deploys as-is: root base, the `vercel.json` rewrite and
+  `/api/contributions` need no environment variables.
+- **CI** — `.github/workflows/ci.yml` runs `npm test` and the Pages-mode build on every
+  push, so a base-path or parser mistake fails the workflow instead of the deployed site.
 
 ## Placeholders still to replace
 
@@ -68,9 +85,11 @@ extension-less paths to `index.html` and leaves hashed assets, the resume PDF an
 
 - Contribution data is fetched at runtime, so the graph never needs a rebuild. `api/contributions.js`
   serves GitHub's calendar from `/api/contributions` with a 60-second cache, which is what makes a
-  fresh push show up within a minute or two of GitHub updating the profile. A host that cannot run
-  functions (GitHub Pages, a bare `dist/` upload) simply 404s that path and the page falls back to
-  the public mirror.
+  fresh push show up within a minute or two of GitHub updating the profile. The GitHub Pages build
+  cannot run that function, so it is built with `VITE_STATIC_HOSTING=true` and reads the public
+  `github-contributions-api.jogruber.de` mirror directly — there freshness follows that mirror's
+  own one-hour cache, not a minute. A bare `dist/` upload that skips the flag tries the function
+  first, gets a 404 and falls back to the same mirror.
 - A page left open refreshes its contribution data when the tab becomes visible and every five
   minutes, so an old tab never shows a stale city.
 - Contact form submits through a `mailto:` link, then offers an "Open in Gmail" compose link and a

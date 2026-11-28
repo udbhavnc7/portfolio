@@ -20,15 +20,20 @@ const LEVEL_COLORS = [
   "#e8d4a0",
 ];
 
+const MIRROR = `https://github-contributions-api.jogruber.de/v4/${profile.githubUser}?y=last`;
+
 /**
  * GitHub's own calendar through the companion function first (a minute of cache
- * at most), then the public mirror if the function is unreachable — a local
- * dev server without the function, or a host that only serves static files.
+ * at most), then the public mirror if the function is unreachable — a local dev
+ * server without the function, say.
+ *
+ * GitHub Pages serves static files only, so its build sets VITE_STATIC_HOSTING
+ * and asks the mirror directly instead of spending a request on a 404.
  */
-const SOURCES = [
-  `/api/contributions?user=${profile.githubUser}`,
-  `https://github-contributions-api.jogruber.de/v4/${profile.githubUser}?y=last`,
-];
+const SOURCES =
+  import.meta.env.VITE_STATIC_HOSTING === "true"
+    ? [MIRROR]
+    : [`/api/contributions?user=${profile.githubUser}`, MIRROR];
 
 /** Refresh a long-lived tab so new commits show up without a reload. */
 const REFRESH_MS = 5 * 60 * 1000;
