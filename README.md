@@ -39,7 +39,7 @@ bun run dev        # dev server on http://127.0.0.1:5173
 bun run build      # production build into dist/
 bun run preview    # serve the built output
 bun run typecheck  # tsc --noEmit
-bun run test       # offline parser check (node --test tests/)
+bun run test       # offline parser check (node --test, discovers *.test.mjs)
 ```
 
 For a GitHub-Pages-shaped build, run `bun run build:pages`: it reads the committed
