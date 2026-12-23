@@ -109,24 +109,57 @@
   border-color: rgba(212, 175, 122, 0.32);
 }
 
-/* dotted / grain background used behind the hero */
+/* subtle warm sheen over hero without flat dead dots blocking the live backdrop */
 .hero-grain::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-image: radial-gradient(
-    rgba(212, 175, 122, 0.12) 1px,
-    transparent 1px
-  );
-  background-size: 26px 26px;
-  mask-image: radial-gradient(ellipse at 70% 40%, black 10%, transparent 70%);
-  -webkit-mask-image: radial-gradient(
-    ellipse at 70% 40%,
-    black 10%,
+    ellipse 70% 55% at 72% 45%,
+    rgba(212, 175, 122, 0.06),
     transparent 70%
   );
-  opacity: 0.5;
+}
+
+/* travelling perimeter border beam (adapted from MagicUI border-beam) */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes border-beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.hero-card-beam::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.25px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 285deg,
+    rgba(212, 175, 122, 0.25) 318deg,
+    rgba(245, 236, 228, 0.85) 344deg,
+    rgba(212, 175, 122, 0.4) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: border-beam-spin 7.5s linear infinite;
+  opacity: 0.72;
 }
 
 /* ------------------------------------------------------------- animations */
@@ -248,6 +281,10 @@
   }
   .caret::after {
     animation: none;
+  }
+  .hero-card-beam::after {
+    animation: none;
+    opacity: 0.3;
   }
   html {
     scroll-behavior: auto;

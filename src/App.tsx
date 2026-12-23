@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import AmbientBackdrop from "./components/AmbientBackdrop";
 import Home from "./pages/Home";
 import AboutPage from "./pages/AboutPage";
 import ProjectsPage from "./pages/ProjectsPage";
@@ -39,17 +40,20 @@ export default function App() {
       future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
     >
       <ScrollManager />
-      <div className="relative min-h-screen bg-[#12100e]">
-        <Header />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/About" element={<AboutPage />} />
-          <Route path="/Projects" element={<ProjectsPage />} />
-          <Route path="/codechronicles" element={<CodeChroniclesPage />} />
-          <Route path="/blogs" element={<BlogsPage />} />
-          <Route path="*" element={<Home />} />
-        </Routes>
-        <Footer />
+      <div className="relative min-h-screen overflow-x-clip bg-[#0b0907]">
+        <AmbientBackdrop />
+        <div className="relative z-10">
+          <Header />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/About" element={<AboutPage />} />
+            <Route path="/Projects" element={<ProjectsPage />} />
+            <Route path="/codechronicles" element={<CodeChroniclesPage />} />
+            <Route path="/blogs" element={<BlogsPage />} />
+            <Route path="*" element={<Home />} />
+          </Routes>
+          <Footer />
+        </div>
       </div>
     </BrowserRouter>
   );
