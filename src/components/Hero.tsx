@@ -79,14 +79,14 @@ export default function Hero() {
         className="pointer-events-none absolute -right-32 top-0 h-[740px] w-[740px] rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(212,175,122,0.12) 0%, rgba(212,175,122,0.035) 45%, transparent 72%)",
+            "radial-gradient(circle, rgba(var(--t-accent-rgb),0.12) 0%, rgba(var(--t-accent-rgb),0.035) 45%, transparent 72%)",
         }}
       />
       <div
         className="pointer-events-none absolute bottom-0 left-0 h-[440px] w-[440px] rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(168,107,61,0.11) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(var(--t-deep-rgb),0.11) 0%, transparent 70%)",
         }}
       />
 
@@ -94,28 +94,28 @@ export default function Hero() {
         <div>
           <span className="eyebrow">{profile.eyebrow}</span>
 
-          <h1 className="font-playfair mt-4 text-5xl leading-[1.05] tracking-tight text-[#e9e3d5] md:text-7xl">
+          <h1 className="font-playfair mt-4 text-5xl leading-[1.05] tracking-tight text-[var(--t-cream-bright)] md:text-7xl">
             {profile.heroHeadline}{" "}
             <span className="gold-text">{profile.name}</span>
           </h1>
 
           <div className="mt-5 flex h-8 items-center">
-            <span className="font-playfair caret text-xl italic text-[#e8b4a0] md:text-2xl">
+            <span className="font-playfair caret text-xl italic text-[var(--t-accent-warm)] md:text-2xl">
               {typed}
             </span>
           </div>
 
-          <p className="mt-6 max-w-md font-sans text-sm leading-relaxed text-[#a89f8f] md:text-base">
+          <p className="mt-6 max-w-md font-sans text-sm leading-relaxed text-[var(--t-muted)] md:text-base">
             {profile.tagline}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
             <a
               href="#projects"
-              className="font-playfair group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-[#0f0d0b] transition-all duration-300 hover:brightness-110"
+              className="font-playfair group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-[var(--t-on-accent)] transition-all duration-300 hover:brightness-110"
               style={{
-                background: "linear-gradient(135deg, #e8d4a0 0%, #d4af7a 100%)",
-                boxShadow: "0 10px 34px rgba(212,175,122,0.28)",
+                background: "linear-gradient(135deg, var(--t-accent-light) 0%, var(--t-accent) 100%)",
+                boxShadow: "0 10px 34px rgba(var(--t-accent-rgb),0.28)",
               }}
             >
               View Work
@@ -124,7 +124,7 @@ export default function Hero() {
             <a
               href={`${import.meta.env.BASE_URL}${profile.resume.replace(/^\//, "")}`}
               download
-              className="font-playfair inline-flex items-center gap-2 rounded-full border border-[rgba(212,175,122,0.4)] px-6 py-3 text-sm uppercase tracking-[0.08em] text-[#d4af7a] backdrop-blur-sm transition-all duration-300 hover:border-[#d4af7a] hover:bg-[rgba(212,175,122,0.08)]"
+              className="font-playfair inline-flex items-center gap-2 rounded-full border border-[rgba(var(--t-accent-rgb),0.4)] px-6 py-3 text-sm uppercase tracking-[0.08em] text-[var(--t-accent)] backdrop-blur-sm transition-all duration-300 hover:border-[var(--t-accent)] hover:bg-[rgba(var(--t-accent-rgb),0.08)]"
             >
               <Download className="h-4 w-4" />
               View Resume
@@ -143,14 +143,14 @@ export default function Hero() {
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(212,175,122,0.22)] bg-[rgba(15,13,11,0.45)] text-[#e9e3d5] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4af7a] hover:bg-[rgba(212,175,122,0.12)] hover:text-[#d4af7a]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(var(--t-accent-rgb),0.22)] bg-[rgba(var(--t-soft-rgb),0.45)] text-[var(--t-cream-bright)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--t-accent)] hover:bg-[rgba(var(--t-accent-rgb),0.12)] hover:text-[var(--t-accent)]"
               >
                 <Icon className="h-4 w-4" />
               </a>
             ))}
             <a
               href={`tel:${profile.phone.replace(/\s/g, "")}`}
-              className="ml-1 font-mono text-[11px] tracking-wide text-[#a89f8f] transition-colors hover:text-[#d4af7a]"
+              className="ml-1 font-mono text-[11px] tracking-wide text-[var(--t-muted)] transition-colors hover:text-[var(--t-accent)]"
             >
               {profile.phone}
             </a>
@@ -174,27 +174,27 @@ export default function Hero() {
               onPointerLeave={handleCardLeave}
               className="hero-card-beam relative flex h-[340px] w-[262px] flex-col items-center justify-center overflow-hidden rounded-2xl border backdrop-blur-md transition-transform duration-200 ease-out md:h-[388px] md:w-[300px]"
               style={{
-                borderColor: "rgba(212,175,122,0.36)",
+                borderColor: "rgba(var(--t-accent-rgb),0.36)",
                 background:
-                  "linear-gradient(160deg, rgba(44,34,22,0.68) 0%, rgba(22,18,13,0.78) 48%, rgba(12,10,8,0.88) 100%)",
+                  "linear-gradient(160deg, rgba(var(--t-card-top),0.68) 0%, rgba(var(--t-card-mid),0.78) 48%, rgba(var(--t-soft-rgb),0.88) 100%)",
                 boxShadow:
-                  "0 30px 90px rgba(0,0,0,0.7), inset 0 1px 0 rgba(232,212,160,0.22)",
+                  "0 30px 90px rgba(0,0,0,0.7), inset 0 1px 0 rgba(var(--t-light-rgb),0.22)",
                 transform: "rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))",
                 transformStyle: "preserve-3d",
               }}
             >
               {/* corner brackets */}
-              <span className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-[#d4af7a]/90" />
-              <span className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-[#d4af7a]/90" />
-              <span className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-[#d4af7a]/90" />
-              <span className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-[#d4af7a]/90" />
+              <span className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-[rgba(var(--t-accent-rgb),0.9)]" />
+              <span className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-[rgba(var(--t-accent-rgb),0.9)]" />
+              <span className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-[rgba(var(--t-accent-rgb),0.9)]" />
+              <span className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-[rgba(var(--t-accent-rgb),0.9)]" />
 
               {/* subtle ambient center glow */}
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(circle at 50% 34%, rgba(212,175,122,0.18), transparent 60%)",
+                    "radial-gradient(circle at 50% 34%, rgba(var(--t-accent-rgb),0.18), transparent 60%)",
                 }}
               />
 
@@ -204,7 +204,7 @@ export default function Hero() {
                 style={{
                   opacity: "var(--sheen, 0)",
                   background:
-                    "radial-gradient(280px circle at var(--mx, 50%) var(--my, 35%), rgba(232,212,160,0.16), transparent 65%)",
+                    "radial-gradient(280px circle at var(--mx, 50%) var(--my, 35%), rgba(var(--t-light-rgb),0.16), transparent 65%)",
                 }}
               />
 
@@ -212,23 +212,23 @@ export default function Hero() {
               <div className="relative flex h-24 w-24 items-center justify-center">
                 <div
                   className="pointer-events-none absolute -inset-2 animate-spin-slow rounded-full border border-dashed"
-                  style={{ borderColor: "rgba(212,175,122,0.28)" }}
+                  style={{ borderColor: "rgba(var(--t-accent-rgb),0.28)" }}
                 />
-                <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-[rgba(212,175,122,0.48)] bg-[rgba(15,13,11,0.45)] shadow-[0_0_28px_rgba(212,175,122,0.16)]">
+                <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-[rgba(var(--t-accent-rgb),0.48)] bg-[rgba(var(--t-soft-rgb),0.45)] shadow-[0_0_28px_rgba(var(--t-accent-rgb),0.16)]">
                   <span className="font-playfair gold-text text-3xl">UNC</span>
                 </div>
               </div>
 
-              <p className="font-playfair relative mt-6 text-center text-lg text-[#e9e3d5]">
+              <p className="font-playfair relative mt-6 text-center text-lg text-[var(--t-cream-bright)]">
                 Udbhav N<br />Chandragiri
               </p>
-              <p className="relative mt-2 font-sans text-[10px] uppercase tracking-[0.28em] text-[#c78b56]">
+              <p className="relative mt-2 font-sans text-[10px] uppercase tracking-[0.28em] text-[var(--t-accent-deep)]">
                 {profile.title}
               </p>
 
-              <div className="absolute bottom-0 left-0 right-0 border-t border-[rgba(212,175,122,0.18)] bg-[rgba(12,10,8,0.68)] px-4 py-3 backdrop-blur-sm">
-                <p className="flex items-center justify-center gap-1.5 font-mono text-[10px] text-[#c4bcae]">
-                  <MapPin className="h-3 w-3 text-[#d4af7a]" />
+              <div className="absolute bottom-0 left-0 right-0 border-t border-[rgba(var(--t-accent-rgb),0.18)] bg-[rgba(var(--t-soft-rgb),0.68)] px-4 py-3 backdrop-blur-sm">
+                <p className="flex items-center justify-center gap-1.5 font-mono text-[10px] text-[var(--t-muted-2)]">
+                  <MapPin className="h-3 w-3 text-[var(--t-accent)]" />
                   Mangaluru, India
                 </p>
               </div>
@@ -239,13 +239,13 @@ export default function Hero() {
           <div
             className="pointer-events-none absolute right-0 top-6 z-20 flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[10px] backdrop-blur-md md:right-2 md:top-12"
             style={{
-              borderColor: "rgba(212,175,122,0.34)",
-              background: "rgba(15,13,11,0.78)",
-              color: "#e8d4a0",
+              borderColor: "rgba(var(--t-accent-rgb),0.34)",
+              background: "rgba(var(--t-soft-rgb),0.78)",
+              color: "var(--t-accent-light)",
               boxShadow: "0 10px 28px rgba(0,0,0,0.45)",
             }}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#e8d4a0] shadow-[0_0_8px_#e8d4a0]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--t-accent-light)] shadow-[0_0_8px_var(--t-accent-light)]" />
             3rd year · CSE (Data Science)
           </div>
 
@@ -255,8 +255,8 @@ export default function Hero() {
             aria-label="Hero background rotator style"
             className="absolute bottom-0 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border p-1 backdrop-blur-xl md:bottom-2"
             style={{
-              background: "rgba(15,13,11,0.68)",
-              borderColor: "rgba(212,175,122,0.24)",
+              background: "rgba(var(--t-soft-rgb),0.68)",
+              borderColor: "rgba(var(--t-accent-rgb),0.24)",
               boxShadow: "0 10px 30px rgba(0,0,0,0.45)",
             }}
           >
@@ -270,14 +270,14 @@ export default function Hero() {
                   onClick={() => setRotatorMode(id)}
                   className={`flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] transition-all duration-300 ${
                     active
-                      ? "text-[#0f0d0b]"
-                      : "text-[#c4bcae]/75 hover:text-[#e8d4a0]"
+                      ? "text-[var(--t-on-accent)]"
+                      : "text-[rgba(var(--t-cream-rgb),0.68)] hover:text-[var(--t-accent-light)]"
                   }`}
                   style={
                     active
                       ? {
-                          background: "linear-gradient(135deg, #e8d4a0 0%, #d4af7a 100%)",
-                          boxShadow: "0 2px 12px rgba(212,175,122,0.35)",
+                          background: "linear-gradient(135deg, var(--t-accent-light) 0%, var(--t-accent) 100%)",
+                          boxShadow: "0 2px 12px rgba(var(--t-accent-rgb),0.35)",
                         }
                       : undefined
                   }

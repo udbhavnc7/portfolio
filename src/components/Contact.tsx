@@ -4,13 +4,13 @@ import { profile } from "../data/content";
 import Reveal from "./Reveal";
 
 const inputClass =
-  "w-full border-b border-[rgba(212,175,122,0.22)] bg-transparent py-3 font-sans text-sm text-[#e9e3d5] placeholder:text-[#6d6558] outline-none transition-colors duration-300 focus:border-[#d4af7a]";
+  "w-full border-b border-[rgba(var(--t-accent-rgb),0.22)] bg-transparent py-3 font-sans text-sm text-[var(--t-cream-bright)] placeholder:text-[var(--t-muted-foot)] outline-none transition-colors duration-300 focus:border-[var(--t-accent)]";
 
 const labelClass =
-  "font-playfair text-[10px] uppercase tracking-[0.22em] text-[#a86b3d]";
+  "font-playfair text-[10px] uppercase tracking-[0.22em] text-[var(--t-accent-deep)]";
 
 const actionClass =
-  "font-playfair rounded-full border border-[rgba(212,175,122,0.4)] px-4 py-2 text-[10px] uppercase tracking-[0.14em] text-[#d4af7a] transition-colors hover:bg-[rgba(212,175,122,0.12)]";
+  "font-playfair rounded-full border border-[rgba(var(--t-accent-rgb),0.4)] px-4 py-2 text-[10px] uppercase tracking-[0.14em] text-[var(--t-accent)] transition-colors hover:bg-[rgba(var(--t-accent-rgb),0.12)]";
 
 type Form = { name: string; phone: string; email: string; message: string };
 
@@ -55,7 +55,7 @@ export default function Contact() {
       <div
         className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full"
         style={{
-          background: "radial-gradient(circle, rgba(168,107,61,0.14), transparent 70%)",
+          background: "radial-gradient(circle, rgba(var(--t-deep-rgb),0.14), transparent 70%)",
         }}
       />
 
@@ -64,13 +64,13 @@ export default function Contact() {
         <div>
           <span className="eyebrow">Contact</span>
           <div className="mt-4 hidden flex-col md:flex">
-            {["LET'S", "GET IN", "TOUCH"].map((word, i) => (
+            {["LET'S", "COLLABORATE"].map((word, i) => (
               <h2
                 key={word}
-                className="font-playfair gold-text leading-[0.95]"
+                className="font-playfair gold-text leading-[0.98]"
                 style={{
-                  fontSize: "clamp(2.6rem, 5.2vw, 4.4rem)",
-                  marginLeft: i === 1 ? "0.9rem" : i === 2 ? "0.3rem" : 0,
+                  fontSize: "clamp(2.2rem, 4.4vw, 3.85rem)",
+                  marginLeft: i === 1 ? "0.5rem" : 0,
                 }}
               >
                 {word}
@@ -79,35 +79,35 @@ export default function Contact() {
           </div>
 
           <h2 className="font-playfair section-title mt-3 text-3xl md:hidden">
-            Let&apos;s work together
+            Let&apos;s collaborate
           </h2>
 
-          <p className="font-playfair mt-6 text-lg italic text-[#f7f2e7] md:mt-8 md:text-xl">
+          <p className="font-playfair mt-6 text-lg italic text-[var(--t-title-from)] md:mt-8 md:text-xl">
             Have a project in mind? Send me a message.
           </p>
 
-          <div className="mt-8 space-y-3 border-t border-[rgba(212,175,122,0.16)] pt-6">
+          <div className="mt-8 space-y-3 border-t border-[rgba(var(--t-accent-rgb),0.16)] pt-6">
             <a
               href={`mailto:${profile.email}`}
-              className="flex items-center gap-2.5 font-mono text-[11px] tracking-wide text-[#c4bcae] transition-colors hover:text-[#d4af7a]"
+              className="flex items-center gap-2.5 font-mono text-[11px] tracking-wide text-[var(--t-muted-2)] transition-colors hover:text-[var(--t-accent)]"
             >
-              <Mail className="h-3.5 w-3.5 text-[#d4af7a]" />
+              <Mail className="h-3.5 w-3.5 text-[var(--t-accent)]" />
               {profile.email}
             </a>
             <a
               href={`tel:${profile.phone.replace(/\s/g, "")}`}
-              className="flex items-center gap-2.5 font-mono text-[11px] tracking-wide text-[#c4bcae] transition-colors hover:text-[#d4af7a]"
+              className="flex items-center gap-2.5 font-mono text-[11px] tracking-wide text-[var(--t-muted-2)] transition-colors hover:text-[var(--t-accent)]"
             >
-              <Phone className="h-3.5 w-3.5 text-[#d4af7a]" />
+              <Phone className="h-3.5 w-3.5 text-[var(--t-accent)]" />
               {profile.phone}
             </a>
-            <p className="flex items-center gap-2.5 font-mono text-[11px] tracking-wide text-[#c4bcae]">
-              <MapPin className="h-3.5 w-3.5 text-[#d4af7a]" />
+            <p className="flex items-center gap-2.5 font-mono text-[11px] tracking-wide text-[var(--t-muted-2)]">
+              <MapPin className="h-3.5 w-3.5 text-[var(--t-accent)]" />
               {profile.location} · available for remote work
             </p>
           </div>
 
-          <p className="font-playfair mt-8 text-[10px] uppercase tracking-[0.25em] text-[#a86b3d]">
+          <p className="font-playfair mt-8 text-[10px] uppercase tracking-[0.25em] text-[var(--t-accent-deep)]">
             Elsewhere
           </p>
           <div className="mt-4 flex gap-3">
@@ -122,7 +122,7 @@ export default function Contact() {
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(212,175,122,0.22)] text-[#e9e3d5] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4af7a] hover:text-[#d4af7a]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(var(--t-accent-rgb),0.22)] text-[var(--t-cream-bright)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--t-accent)] hover:text-[var(--t-accent)]"
               >
                 <Icon className="h-3.5 w-3.5" />
               </a>
@@ -189,10 +189,10 @@ export default function Contact() {
 
             <button
               type="submit"
-              className="font-playfair group inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#0f0d0b] transition-all duration-300 hover:brightness-110"
+              className="font-playfair group inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--t-on-accent)] transition-all duration-300 hover:brightness-110"
               style={{
-                background: "linear-gradient(135deg,#e8d4a0,#d4af7a)",
-                boxShadow: "0 10px 30px rgba(212,175,122,0.25)",
+                background: "linear-gradient(135deg,var(--t-accent-light),var(--t-accent))",
+                boxShadow: "0 10px 30px rgba(var(--t-accent-rgb),0.25)",
               }}
             >
               Send message
@@ -204,11 +204,11 @@ export default function Contact() {
                 role="status"
                 className="rounded-2xl border p-4"
                 style={{
-                  borderColor: "rgba(212,175,122,0.22)",
-                  background: "rgba(212,175,122,0.05)",
+                  borderColor: "rgba(var(--t-accent-rgb),0.22)",
+                  background: "rgba(var(--t-accent-rgb),0.05)",
                 }}
               >
-                <p className="font-sans text-[11px] leading-relaxed text-[#a89f8f]">
+                <p className="font-sans text-[11px] leading-relaxed text-[var(--t-muted)]">
                   Your mail app should be opening with the message ready to send. If nothing
                   happened, your device has no mail app set up — use one of these instead:
                 </p>
@@ -227,17 +227,17 @@ export default function Contact() {
                     {copied ? "Email copied" : "Copy email address"}
                   </button>
                 </div>
-                <p className="mt-3 font-mono text-[11px] text-[#c4bcae] select-all">
+                <p className="mt-3 font-mono text-[11px] text-[var(--t-muted-2)] select-all">
                   {profile.email}
                 </p>
               </div>
             ) : (
-              <p className="font-sans text-[11px] text-[#7a7264]">
+              <p className="font-sans text-[11px] text-[var(--t-muted-dim)]">
                 I typically respond within 24 hours.
               </p>
             )}
 
-            <p className="font-rochester text-2xl text-[#d4af7a]">{profile.name}</p>
+            <p className="font-rochester text-2xl text-[var(--t-accent)]">{profile.name}</p>
           </form>
         </Reveal>
       </div>

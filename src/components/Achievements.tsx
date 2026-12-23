@@ -31,30 +31,30 @@ export default function Achievements() {
               <div
                 className="group relative flex h-full flex-col overflow-hidden rounded-2xl border p-6 transition-all duration-500 ease-out hover:-translate-y-1"
                 style={{
-                  borderColor: "rgba(212,175,122,0.16)",
+                  borderColor: "rgba(var(--t-accent-rgb),0.16)",
                   background:
-                    "linear-gradient(150deg, rgba(43,34,22,0.5), rgba(19,16,12,0.85))",
+                    "linear-gradient(150deg, rgba(var(--t-surface-a),0.5), rgba(var(--t-surface-b),0.85))",
                 }}
               >
                 <div
                   className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   style={{
                     background:
-                      "radial-gradient(circle at 50% 0%, rgba(212,175,122,0.14), transparent 60%)",
+                      "radial-gradient(circle at 50% 0%, rgba(var(--t-accent-rgb),0.14), transparent 60%)",
                   }}
                 />
 
-                <div className="relative z-10 mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(212,175,122,0.3)] text-[#d4af7a]">
+                <div className="relative z-10 mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(var(--t-accent-rgb),0.3)] text-[var(--t-accent)]">
                   {iconFor(item.icon)}
                 </div>
 
                 <h3 className="font-playfair gold-text relative z-10 text-lg font-semibold">
                   {item.title}
                 </h3>
-                <p className="relative z-10 mt-1 font-sans text-xs text-[#a89f8f]">
+                <p className="relative z-10 mt-1 font-sans text-xs text-[var(--t-muted)]">
                   {item.issuer}
                 </p>
-                <p className="relative z-10 mt-3 font-sans text-[12px] leading-relaxed text-[#c4bcae]">
+                <p className="relative z-10 mt-3 font-sans text-[12px] leading-relaxed text-[var(--t-muted-2)]">
                   {item.description}
                 </p>
 
@@ -62,7 +62,7 @@ export default function Achievements() {
                   {item.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-[rgba(212,175,122,0.22)] px-2.5 py-0.5 font-mono text-[10px] text-[#d4af7a]"
+                      className="rounded-full border border-[rgba(var(--t-accent-rgb),0.22)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--t-accent)]"
                     >
                       {tag}
                     </span>
@@ -70,10 +70,10 @@ export default function Achievements() {
                 </div>
 
                 <div className="relative z-10 mt-auto flex items-center justify-between pt-5">
-                  <span className="font-playfair text-[11px] uppercase tracking-[0.14em] text-[#e9e3d5]">
+                  <span className="font-playfair text-[11px] uppercase tracking-[0.14em] text-[var(--t-cream-bright)]">
                     {item.rank}
                   </span>
-                  <span className="font-mono text-[10px] text-[#7a7264]">{item.year}</span>
+                  <span className="font-mono text-[10px] text-[var(--t-muted-dim)]">{item.year}</span>
                 </div>
               </div>
             </Reveal>

@@ -14,33 +14,33 @@ const MIN_H = 10;
 /** Face colours per contribution level; level 0 is bare ground, not a tower. */
 const FACES = [
   {
-    top: "rgba(245,236,228,0.07)",
-    left: "rgba(245,236,228,0.04)",
-    right: "rgba(245,236,228,0.03)",
+    top: "rgba(var(--t-cream-rgb),0.07)",
+    left: "rgba(var(--t-cream-rgb),0.04)",
+    right: "rgba(var(--t-cream-rgb),0.03)",
     stroke: "transparent",
   },
   {
-    top: "rgba(240,220,175,0.40)",
-    left: "rgba(212,175,122,0.28)",
-    right: "rgba(140,88,48,0.40)",
+    top: "rgba(var(--t-light-rgb),0.40)",
+    left: "rgba(var(--t-accent-rgb),0.28)",
+    right: "rgba(var(--t-deep-rgb),0.40)",
     stroke: "rgba(0,0,0,0.28)",
   },
   {
-    top: "rgba(240,220,175,0.58)",
-    left: "rgba(212,175,122,0.42)",
-    right: "rgba(140,88,48,0.52)",
+    top: "rgba(var(--t-light-rgb),0.58)",
+    left: "rgba(var(--t-accent-rgb),0.42)",
+    right: "rgba(var(--t-deep-rgb),0.52)",
     stroke: "rgba(0,0,0,0.28)",
   },
   {
-    top: "rgba(240,220,175,0.76)",
-    left: "rgba(212,175,122,0.56)",
-    right: "rgba(140,88,48,0.66)",
+    top: "rgba(var(--t-light-rgb),0.76)",
+    left: "rgba(var(--t-accent-rgb),0.56)",
+    right: "rgba(var(--t-deep-rgb),0.66)",
     stroke: "rgba(0,0,0,0.28)",
   },
   {
-    top: "rgba(232,212,160,0.95)",
-    left: "rgba(212,175,122,0.72)",
-    right: "rgba(140,88,48,0.82)",
+    top: "rgba(var(--t-light-rgb),0.95)",
+    left: "rgba(var(--t-accent-rgb),0.72)",
+    right: "rgba(var(--t-deep-rgb),0.82)",
     stroke: "rgba(0,0,0,0.28)",
   },
 ];
@@ -108,8 +108,8 @@ export default function ContributionCity({ weeks, onHover }: Props) {
       >
         <defs>
           <radialGradient id="city-ground" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#d4af7a" stopOpacity="0.10" />
-            <stop offset="100%" stopColor="#d4af7a" stopOpacity="0" />
+            <stop offset="0%" style={{ stopColor: "var(--t-accent)", stopOpacity: 0.12 }} />
+            <stop offset="100%" style={{ stopColor: "var(--t-accent)", stopOpacity: 0 }} />
           </radialGradient>
         </defs>
 
@@ -166,7 +166,7 @@ export default function ContributionCity({ weeks, onHover }: Props) {
         })}
       </svg>
 
-      <p className="mt-1 text-center font-mono text-[10px] text-[#6d6558]">
+      <p className="mt-1 text-center font-mono text-[10px] text-[var(--t-muted-foot)]">
         One tower per day · height = commits · tap or hover a tower for its date
       </p>
     </div>

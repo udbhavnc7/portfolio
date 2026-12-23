@@ -16,7 +16,7 @@ export default function ProjectsPage() {
         <div className="mt-10">
           <span className="eyebrow">Selected Work</span>
           <h1 className="section-title mt-3 text-4xl md:text-5xl">Featured Projects</h1>
-          <p className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-[#a89f8f]">
+          <p className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-[var(--t-muted)]">
             AI-powered applications, assistive technology and full-stack products — built
             end-to-end and deployed.
           </p>

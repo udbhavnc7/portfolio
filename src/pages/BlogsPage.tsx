@@ -20,7 +20,7 @@ export default function BlogsPage() {
             }
           />
           <Reveal delay={70}>
-            <p className="mt-3 max-w-md font-sans text-sm text-[#a89f8f]">
+            <p className="mt-3 max-w-md font-sans text-sm text-[var(--t-muted)]">
               Notes on what I&apos;m learning, one post at a time.
             </p>
           </Reveal>

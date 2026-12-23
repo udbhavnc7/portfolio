@@ -51,40 +51,40 @@ export function useRepos(limit = 6) {
 }
 
 export function RepoCard({ repo }: { repo: Repo }) {
-  const dot = LANG_COLORS[repo.language] || "#d4af7a";
+  const dot = LANG_COLORS[repo.language] || "var(--t-accent)";
   return (
     <a
       href={repo.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[rgba(212,175,122,0.14)] bg-[rgba(23,19,15,0.7)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(212,175,122,0.4)]"
+      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[rgba(var(--t-accent-rgb),0.14)] bg-[rgba(var(--t-surface-b),0.72)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(var(--t-accent-rgb),0.4)]"
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(circle at 90% 0%, rgba(212,175,122,0.14), transparent 60%)",
+            "radial-gradient(circle at 90% 0%, rgba(var(--t-accent-rgb),0.14), transparent 60%)",
         }}
       />
       <div className="relative z-10 flex items-start justify-between gap-3">
-        <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#7a7264]">
+        <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--t-muted-dim)]">
           Repository
         </p>
-        <ArrowUpRight className="h-4 w-4 text-[#a86b3d] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#d4af7a]" />
+        <ArrowUpRight className="h-4 w-4 text-[var(--t-accent-deep)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--t-accent)]" />
       </div>
 
       <div className="relative z-10 mt-6">
-        <p className="font-playfair text-base font-semibold text-[#e9e3d5] group-hover:text-[#d4af7a]">
+        <p className="font-playfair text-base font-semibold text-[var(--t-cream-bright)] group-hover:text-[var(--t-accent)]">
           {repo.name}
         </p>
-        <p className="mt-2 line-clamp-3 font-sans text-[11.5px] leading-relaxed text-[#a89f8f]">
+        <p className="mt-2 line-clamp-3 font-sans text-[11.5px] leading-relaxed text-[var(--t-muted)]">
           {repo.description}
         </p>
       </div>
 
       <div className="relative z-10 mt-4 flex items-center gap-2">
         {repo.language && (
-          <span className="flex items-center gap-1.5 font-mono text-[10px] text-[#c4bcae]">
+          <span className="flex items-center gap-1.5 font-mono text-[10px] text-[var(--t-muted-2)]">
             <span
               className="h-2 w-2 rounded-full"
               style={{ background: dot }}
@@ -119,7 +119,7 @@ export default function CodeChronicles({ showHeading = true, limit = 3 }: Props)
         )}
 
         <Reveal delay={60}>
-          <p className="max-w-2xl font-sans text-sm leading-relaxed text-[#a89f8f]">
+          <p className="max-w-2xl font-sans text-sm leading-relaxed text-[var(--t-muted)]">
             A running log of what I&apos;m building and studying — AI systems, full-stack
             applications, mobile development and the data structures underneath. Every repo
             here is a step, not a finished product.
@@ -127,7 +127,7 @@ export default function CodeChronicles({ showHeading = true, limit = 3 }: Props)
         </Reveal>
 
         <Reveal delay={100} className="mt-10">
-          <div className="rounded-2xl border border-[rgba(212,175,122,0.12)] bg-[rgba(19,16,12,0.5)] p-5 md:p-6">
+          <div className="rounded-2xl border border-[rgba(var(--t-accent-rgb),0.12)] bg-[rgba(var(--t-surface-b),0.54)] p-5 md:p-6">
             <ContributionGraph />
           </div>
         </Reveal>
@@ -146,7 +146,7 @@ export default function CodeChronicles({ showHeading = true, limit = 3 }: Props)
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#d4af7a]"
+              className="group inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[var(--t-accent)]"
             >
               View More
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

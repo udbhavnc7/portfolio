@@ -13,11 +13,11 @@ const GAP = 3;
 const STEP = CELL + GAP;
 
 const LEVEL_COLORS = [
-  "rgba(245,236,228,0.12)",
-  "rgba(212,175,122,0.24)",
-  "rgba(212,175,122,0.46)",
-  "rgba(212,175,122,0.72)",
-  "#e8d4a0",
+  "rgba(var(--t-cream-rgb),0.12)",
+  "rgba(var(--t-accent-rgb),0.24)",
+  "rgba(var(--t-accent-rgb),0.46)",
+  "rgba(var(--t-accent-rgb),0.72)",
+  "var(--t-accent-light)",
 ];
 
 const MIRROR = `https://github-contributions-api.jogruber.de/v4/${profile.githubUser}?y=last`;
@@ -163,8 +163,8 @@ export default function ContributionGraph() {
   return (
     <div className="relative w-full select-none" ref={wrapRef}>
       <div className="mb-3 flex items-center justify-between gap-3">
-        <p className="font-sans text-[13px] text-[#8d8577]">
-          My activity on <span className="font-semibold text-[#e9e3d5]">GitHub</span>.
+        <p className="font-sans text-[13px] text-[var(--t-muted)]">
+          My activity on <span className="font-semibold text-[var(--t-cream-bright)]">GitHub</span>.
         </p>
         <button
           type="button"
@@ -172,7 +172,7 @@ export default function ContributionGraph() {
             setHover(null);
             setIso((v) => !v);
           }}
-          className="group flex flex-shrink-0 items-center gap-1.5 rounded-full border border-[rgba(212,175,122,0.25)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#a89f8f] transition-colors hover:border-[#d4af7a] hover:text-[#d4af7a]"
+          className="group flex flex-shrink-0 items-center gap-1.5 rounded-full border border-[rgba(var(--t-accent-rgb),0.25)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--t-muted)] transition-colors hover:border-[var(--t-accent)] hover:text-[var(--t-accent)]"
           aria-pressed={iso}
         >
           <Sparkles className="h-3 w-3" />
@@ -181,15 +181,15 @@ export default function ContributionGraph() {
       </div>
 
       {failed && (
-        <div className="rounded-xl border border-[rgba(212,175,122,0.16)] p-4">
-          <p className="font-sans text-xs text-[#a89f8f]">
+        <div className="rounded-xl border border-[rgba(var(--t-accent-rgb),0.16)] p-4">
+          <p className="font-sans text-xs text-[var(--t-muted)]">
             Live contribution data couldn&apos;t be loaded right now.
           </p>
           <a
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#d4af7a] hover:underline"
+            className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--t-accent)] hover:underline"
           >
             <Github className="h-3.5 w-3.5" /> See activity on GitHub
           </a>
@@ -205,7 +205,7 @@ export default function ContributionGraph() {
               style={{
                 width: CELL,
                 height: 7 * STEP,
-                background: "rgba(245,236,228,0.05)",
+                background: "rgba(var(--t-cream-rgb),0.05)",
               }}
             />
           ))}
@@ -223,7 +223,7 @@ export default function ContributionGraph() {
                   {monthLabels.map((label, i) => (
                     <span
                       key={`${label.label}-${i}`}
-                      className="absolute top-0 whitespace-nowrap font-mono text-[10px] leading-none text-[#7a7264]"
+                      className="absolute top-0 whitespace-nowrap font-mono text-[10px] leading-none text-[var(--t-muted-dim)]"
                       style={{ left: label.left }}
                     >
                       {label.label}
@@ -243,7 +243,7 @@ export default function ContributionGraph() {
                           <div
                             key={day.date}
                             data-contrib-cell=""
-                            className="contrib-cell rounded-[2px] transition-colors duration-200 hover:ring-1 hover:ring-[#e8d4a0]"
+                            className="contrib-cell rounded-[2px] transition-colors duration-200 hover:ring-1 hover:ring-[var(--t-accent-light)]"
                             style={{
                               width: CELL,
                               height: CELL,
@@ -265,12 +265,12 @@ export default function ContributionGraph() {
           )}
 
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-            <p className="font-mono text-[10px] text-[#7a7264]">
-              <span className="text-[#e9e3d5]">{total.toLocaleString()}</span> contributions
+            <p className="font-mono text-[10px] text-[var(--t-muted-dim)]">
+              <span className="text-[var(--t-cream-bright)]">{total.toLocaleString()}</span> contributions
               in the last year
             </p>
             <div className="flex items-center gap-1.5">
-              <span className="font-mono text-[10px] text-[#7a7264]">Less</span>
+              <span className="font-mono text-[10px] text-[var(--t-muted-dim)]">Less</span>
               {LEVEL_COLORS.map((color, i) => (
                 <span
                   key={i}
@@ -278,14 +278,14 @@ export default function ContributionGraph() {
                   style={{ width: CELL, height: CELL, background: color }}
                 />
               ))}
-              <span className="font-mono text-[10px] text-[#7a7264]">More</span>
+              <span className="font-mono text-[10px] text-[var(--t-muted-dim)]">More</span>
             </div>
           </div>
 
           {hover && (
             <div
-              className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md border border-[rgba(212,175,122,0.3)] px-2 py-1 font-mono text-[10px] text-[#e9e3d5]"
-              style={{ left: hover.x, top: hover.y, background: "#0f0d0b" }}
+              className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md border border-[rgba(var(--t-accent-rgb),0.3)] px-2 py-1 font-mono text-[10px] text-[var(--t-cream-bright)]"
+              style={{ left: hover.x, top: hover.y, background: "var(--t-bg-soft)" }}
             >
               {hover.text}
             </div>
