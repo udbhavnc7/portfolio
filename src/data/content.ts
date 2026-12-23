@@ -31,10 +31,10 @@ export const about = {
   eyebrow: "About Me",
   heading: "A little about how I build things",
   intro:
-    "I'm Udbhav, a third-year Computer Science Engineering (Data Science) student at St Joseph Engineering College, Mangaluru. My project work spans predictive systems, healthcare technology, personal finance, safety applications and AI agents — most of it built end-to-end, from data model to interface to deployment.",
+    "I'm Udbhav, a third-year Computer Science Engineering (Data Science) student at St Joseph Engineering College, Mangaluru. My project work spans predictive systems, healthcare technology, personal finance, safety applications, campus wayfinding and data analytics — most of it built end-to-end, from data model to interface to deployment.",
   body: [
-    "I like problems that need both a model and a product: retrieval-augmented generation, deterministic symptom triage, gaze-driven interfaces, milestone-delay prediction. Along the way I've picked up React, TypeScript, Python, FastAPI, Flutter and Jetpack Compose, and I ship to Render and Vercel.",
-    "Outside of coursework I build for hackathons — seven podium and top-30 finishes so far, including a national win with VORTEX, an AI escrow system on Algorand.",
+    "I like problems that need both a model and a product: evidence-first AutoML, backend experimentation labs, gaze-driven interfaces, milestone-delay prediction. Along the way I've picked up React, TypeScript, Python, FastAPI, Flutter and Jetpack Compose, and I ship to Render, Vercel and GitHub Pages.",
+    "Outside of coursework I build for hackathons — three hackathon podiums and multiple top-30 finishes so far, including a national win with VORTEX, an AI escrow system on Algorand.",
   ],
   badges: [
     { label: "Evidence-First", note: "Explanations before predictions, always." },
@@ -82,12 +82,13 @@ export const about = {
     },
     {
       title: "Deployment",
-      text: "Shipping to Render and Vercel with clean, reproducible builds.",
+      text: "Shipping to Render, Vercel and GitHub Pages with clean, reproducible builds.",
     },
   ],
 };
 
 export type Project = {
+  number: string;
   slug: string;
   name: string;
   tagline: string;
@@ -97,28 +98,52 @@ export type Project = {
   tags: string[];
   platform: string;
   href?: string;
+  liveUrl?: string;
   gradient: string;
 };
 
 export const projects: Project[] = [
   {
+    number: "01",
     slug: "lume",
     name: "LUME",
     tagline: "Predicting land-acquisition delays before they cost a quarter.",
     category: "Predictive Systems",
     platform: "Render",
     description:
-      "LUME is a land-acquisition milestone delay prediction application built on project signals. Instead of a bare risk score, it returns evidence-backed explanations so teams can see which signals moved the prediction.",
+      "LUME is a predictive intelligence layer for land acquisition. Instead of only reporting what already happened, it analyzes project and acquisition signals to forecast milestone delays and explains the evidence behind each prediction.",
     bullets: [
-      "Built a milestone-delay prediction model driven by project signals rather than manual judgement.",
-      "Surfaces evidence-backed explanations for every predicted delay, not just a score.",
+      "Built a milestone-delay prediction model driven by project and acquisition signals.",
+      "Surfaces evidence-backed explanations showing which signals moved each risk score.",
+      "Helps officers compare cases and intervene before delays compound.",
       "Shipped as a TypeScript application deployed on Render.",
-      "Advanced to the next round of Smart India Hackathon 2026 with LUME.",
     ],
     tags: ["TypeScript", "Prediction", "Render"],
+    href: "https://github.com/udbhavnc7/LUME",
     gradient: "linear-gradient(135deg, #3d2f17 0%, #5c4423 55%, #241a0d 100%)",
   },
   {
+    number: "02",
+    slug: "darwin",
+    name: "DARWIN",
+    tagline: "Better backends. Built on evidence.",
+    category: "Systems & Infrastructure",
+    platform: "Python / React",
+    description:
+      "DARWIN is an architecture experimentation laboratory that designs, deploys, breaks, verifies, and ranks real checkout backends — measuring trade-offs under load and chaos instead of guessing them.",
+    bullets: [
+      "Evaluates candidate backend architectures alongside Redis, Locust, Prometheus and chaos tooling.",
+      "Coordinates load tests, failure verification and trade-off ranking for real checkout flows.",
+      "Built with Python 3.11+, FastAPI and React 19 with 158 passing tests and 14 integration suites.",
+      "Published a read-only hosted showcase of recorded benchmark evidence on GitHub Pages.",
+    ],
+    tags: ["Python", "FastAPI", "React", "GitHub Pages"],
+    href: "https://github.com/udbhavnc7/DARWIN",
+    liveUrl: "https://udbhavnc7.github.io/DARWIN/",
+    gradient: "linear-gradient(135deg, #1f2b38 0%, #344d63 55%, #111922 100%)",
+  },
+  {
+    number: "03",
     slug: "nayana",
     name: "NAYANA",
     tagline: "Eye-driven communication with live clinician telemetry.",
@@ -137,6 +162,7 @@ export const projects: Project[] = [
     gradient: "linear-gradient(135deg, #2a2b33 0%, #454150 55%, #17141a 100%)",
   },
   {
+    number: "04",
     slug: "kawach",
     name: "KAWACH",
     tagline: "A smart women-safety system that works when speaking isn't safe.",
@@ -151,62 +177,91 @@ export const projects: Project[] = [
       "Wired emergency communication through FCM notifications and speech recognition.",
     ],
     tags: ["React", "Flutter", "Firebase", "Supabase", "Google Maps"],
+    href: "https://github.com/udbhavnc7/KAWACH",
     gradient: "linear-gradient(135deg, #3a2420 0%, #5b3327 55%, #20110e 100%)",
   },
   {
-    slug: "vioris",
-    name: "VIORIS",
-    tagline: "A private, auditable voice-first agent — not another chatbot.",
-    category: "AI Agents",
-    platform: "Python",
+    number: "05",
+    slug: "safar",
+    name: "SAFAR",
+    tagline: "AI trip planner, travel buddies, live trip tools and personal albums.",
+    category: "Mobile · AI Travel",
+    platform: "Flutter / FastAPI",
     description:
-      "VIORIS is a private, auditable voice-first personal operating agent. It coordinates planning, memory, specialist agents, connectors and device control behind an explicit permission model.",
+      "SAFAR is a full-stack travel companion built with Flutter and FastAPI (SQLAlchemy + Alembic). It pairs Gemini-powered trip planning with open group trips, live check-ins, shared expenses and private filtered photo albums.",
     bullets: [
-      "Coordinates a planner, persistent memory and specialist agents from a single voice entry point.",
-      "Connects to external services through connectors and controls device actions.",
-      "Gates every capability behind an explicit, inspectable permission model.",
-      "Built privacy-first and auditable by design — no silent actions.",
+      "Generates day-by-day itineraries, stays, food, budgets and map checks using Gemini 2.5 Flash with Ollama fallback.",
+      "Supports open trips, host-approved join requests, invite codes, live check-ins, expenses and group chat.",
+      "Builds private per-member Yaadein albums with EXIF/GPS-stripped media streaming and PDF export.",
+      "Enforces central access control (policy.py) with durable background album jobs.",
     ],
-    tags: ["Python", "Agents", "Voice", "RAG"],
-    href: "https://github.com/udbhavnc7/VIORIS",
-    gradient: "linear-gradient(135deg, #2b3327 0%, #3f4b36 55%, #161a13 100%)",
+    tags: ["Flutter", "Dart", "FastAPI", "Gemini", "PostgreSQL"],
+    href: "https://github.com/S1ddharthS/SAFAR",
+    gradient: "linear-gradient(135deg, #1d312c 0%, #2f544a 55%, #0f1b18 100%)",
   },
   {
-    slug: "saathi",
-    name: "SAATHI",
-    tagline: "A multilingual companion for the weeks after discharge.",
-    category: "Healthcare Tech",
-    platform: "React / Node.js",
-    description:
-      "SAATHI is a voice-first recovery companion for post-discharge care. It combines prescription OCR, medication inventory, deterministic symptom triage and caretaker synchronisation across languages.",
-    bullets: [
-      "Reads prescriptions through OCR to build a structured medication schedule.",
-      "Tracks medication inventory and prompts refills before a course runs out.",
-      "Uses deterministic symptom triage instead of free-form guessing for escalation.",
-      "Keeps caretakers in sync and supports multilingual, voice-first interaction.",
-    ],
-    tags: ["React", "TypeScript", "Node.js", "Gemini"],
-    gradient: "linear-gradient(135deg, #2e2429 0%, #4a3941 55%, #191216 100%)",
-  },
-  {
+    number: "06",
     slug: "sanchay",
     name: "SANCHAY",
     tagline: "An Android finance app built on my own terms.",
     category: "Mobile · Finance",
-    platform: "Kotlin / Jetpack Compose",
+    platform: "Kotlin / Render",
     description:
-      "SANCHAY is a customised Ivy Wallet-based Android finance application for managing income, expenses, budgets and financial goals, built with Jetpack Compose, Room and Hilt.",
+      "SANCHAY is an open-source Android personal finance application for managing income, expenses, accounts, budgets, planned payments and financial goals — built with Jetpack Compose, Room and Hilt.",
     bullets: [
-      "Built a Kotlin and Jetpack Compose interface for daily money management.",
-      "Tracks income, expenses and budgets with local Room persistence.",
-      "Added financial goal tracking on top of the Ivy Wallet foundation.",
-      "Uses Hilt for dependency injection across the app.",
+      "Built a Kotlin and Jetpack Compose interface for intuitive everyday money management.",
+      "Tracks income, expenses, accounts and budgets with local Room persistence.",
+      "Adds planned payments and financial goal tracking without clutter.",
+      "Uses Hilt for dependency injection across the app, with a companion site live on Render.",
     ],
-    tags: ["Kotlin", "Jetpack Compose", "Room", "Hilt"],
+    tags: ["Kotlin", "Jetpack Compose", "Room", "Hilt", "Render"],
     href: "https://github.com/udbhavnc7/Sanchay",
+    liveUrl: "https://sanchay-raib.onrender.com/",
     gradient: "linear-gradient(135deg, #2b2a35 0%, #45435c 55%, #16151c 100%)",
   },
+  {
+    number: "07",
+    slug: "sjec-atlas",
+    name: "SJEC ATLAS",
+    tagline: "Indoor + outdoor campus map, wayfinding and directory for SJEC.",
+    category: "Maps & Wayfinding",
+    platform: "TypeScript / GitHub Pages",
+    description:
+      "SJEC ATLAS provides an interactive indoor and outdoor campus map, wayfinding, shop/menu discovery, and an official department and staff directory for St Joseph Engineering College, Mangaluru.",
+    bullets: [
+      "Built outdoor routing on MapLibre GL JS with light/dark styles and an offline schematic SVG fallback.",
+      "Mapped per-building indoor floor stacks across AB-I, AB-II, AB-III and Administrative Block.",
+      "Tags every shop price, hour and contact record with explicit verification metadata so nothing unconfirmed looks verified.",
+      "Deployed as a fast static web app on GitHub Pages.",
+    ],
+    tags: ["TypeScript", "MapLibre", "React", "GitHub Pages"],
+    href: "https://github.com/udbhavnc7/SJEC-ATLAS",
+    liveUrl: "https://udbhavnc7.github.io/SJEC-ATLAS/",
+    gradient: "linear-gradient(135deg, #26313a 0%, #3d5261 55%, #131a20 100%)",
+  },
+  {
+    number: "08",
+    slug: "prism",
+    name: "PRISM",
+    tagline: "Evidence-first data analytics and leakage-aware AutoML.",
+    category: "Data & AutoML",
+    platform: "Python / DuckDB",
+    description:
+      "PRISM compiles natural-language questions into typed, validated AnalysisPlan ASTs and executes them safely over immutable, hashed Parquet dataset versions — backing every chart, report and model with replayable evidence.",
+    bullets: [
+      "Quarantines raw CSV/TSV/XLSX/Parquet/JSON uploads into immutable hashed Parquet versions.",
+      "Validates every query plan before executing bounded read-only parameterized DuckDB queries.",
+      "Runs leakage-aware AutoML with pre-split Scikit-Learn pipelines, target-leakage checks, CV leaderboards and downloadable .joblib cards.",
+      "Includes FDR insight discovery, rolling forecast backtesting, anomaly detection, clustering, what-if levers and PII detection.",
+    ],
+    tags: ["Python", "DuckDB", "Scikit-Learn", "AutoML", "Parquet"],
+    href: "https://github.com/udbhavnc7/prism",
+    gradient: "linear-gradient(135deg, #32243b 0%, #523b61 55%, #19121e 100%)",
+  },
 ];
+
+/** Projects shown in Home -> "Projects I've built" (01, 02, 03, 06, 07). */
+export const homeProjectSlugs = ["lume", "darwin", "nayana", "sanchay", "sjec-atlas"];
 
 export const skillGroups = [
   {
@@ -320,9 +375,9 @@ export const experience = {
   location: "Mangaluru, India",
   role: "Full-Stack, AI & Mobile Projects",
   points: [
-    "Designed and shipped six end-to-end applications across predictive analytics, healthcare, personal finance and safety.",
+    "Designed and built end-to-end applications across predictive analytics, healthcare, personal finance, safety, campus wayfinding and AutoML.",
     "Won REVA RIFT HACK.ALGO with VORTEX, an AI escrow system on Algorand with AI verification, sandbox code testing and on-chain payouts.",
-    "Took Best Startup Award at AAKRITHI '26 (AETHERION) and advanced to the next round of Smart India Hackathon 2026.",
+    "Took Best Startup Award at AAKRITHI '26 (AETHERION) and 2nd place at Sambhram '25 (Line Quest).",
     "Worked in teams of varying size — top 30 finishes at Build for Bengaluru, Coastal India Hackathon and SYNERGIA '25.",
   ],
   stack: ["React", "TypeScript", "Python", "Node.js", "FastAPI", "Flutter", "Kotlin"],
@@ -343,7 +398,18 @@ export const certifications = [
   },
 ];
 
-export const achievements = [
+export type Achievement = {
+  title: string;
+  issuer: string;
+  description: string;
+  tags: string[];
+  year: string;
+  rank: string;
+  icon: "trophy" | "sparkles" | "medal" | "target" | "flag";
+  winner?: boolean;
+};
+
+export const achievements: Achievement[] = [
   {
     title: "REVA RIFT — HACK.ALGO",
     issuer: "REVA University",
@@ -353,6 +419,7 @@ export const achievements = [
     year: "2026",
     rank: "1st",
     icon: "trophy",
+    winner: true,
   },
   {
     title: "AAKRITHI '26 — AETHERION",
@@ -362,16 +429,17 @@ export const achievements = [
     year: "2026",
     rank: "Best Startup",
     icon: "sparkles",
+    winner: true,
   },
   {
-    title: "Smart India Hackathon 2026",
-    issuer: "Government of India",
-    description:
-      "Advanced to the next round with LUME and SwasthyaSetu as part of a team project.",
-    tags: ["Team Project", "National"],
-    year: "2026",
-    rank: "Advanced",
-    icon: "flag",
+    title: "Sambhram '25 — Line Quest",
+    issuer: "Sambhram",
+    description: "Placed second in the Line Quest challenge at Sambhram '25.",
+    tags: ["2nd Place"],
+    year: "2025",
+    rank: "2nd",
+    icon: "medal",
+    winner: true,
   },
   {
     title: "Build for Bengaluru",
@@ -400,15 +468,6 @@ export const achievements = [
     rank: "Top 30 / 1500",
     icon: "target",
   },
-  {
-    title: "Sambhram '25 — Line Quest",
-    issuer: "Sambhram",
-    description: "Placed second in the Line Quest challenge at Sambhram '25.",
-    tags: ["2nd Place"],
-    year: "2025",
-    rank: "2nd",
-    icon: "medal",
-  },
 ];
 
 export const journal = [
@@ -436,61 +495,46 @@ export const journal = [
 ];
 
 export type Repo = {
+  number?: string;
   name: string;
   description: string;
   language: string;
   url: string;
+  liveUrl?: string;
   updated: string;
 };
 
-/** Snapshot of github.com/udbhavnc7, refreshed live at runtime. */
+/** Code Chronicles featured repos: projects 02 (DARWIN), 06 (Sanchay), 07 (SJEC-ATLAS). */
 export const fallbackRepos: Repo[] = [
   {
-    name: "VIORIS",
-    description:
-      "A private, auditable, voice-first personal operating agent coordinating planning, memory and specialist agents.",
-    language: "Python",
-    url: "https://github.com/udbhavnc7/VIORIS",
-    updated: "2026-11-24",
-  },
-  {
-    name: "Sanchay",
-    description:
-      "An open-source Android personal finance application for income, expenses, budgets and goals.",
-    language: "Kotlin",
-    url: "https://github.com/udbhavnc7/Sanchay",
-    updated: "2026-11-12",
-  },
-  {
-    name: "Nayana",
-    description:
-      "A high-fidelity clinical platform built around gaze tracking and real-time clinician telemetry.",
-    language: "JavaScript",
-    url: "https://github.com/udbhavnc7/Nayana",
-    updated: "2026-10-08",
-  },
-  {
-    name: "ROUTELESS",
-    description:
-      "A simulated rural student transport recovery demo built for Aerophi.",
-    language: "TypeScript",
-    url: "https://github.com/udbhavnc7/ROUTELESS",
-    updated: "2026-11-14",
-  },
-  {
+    number: "02",
     name: "DARWIN",
     description:
-      "An architecture experimentation laboratory — better backends built on evidence.",
+      "An architecture experimentation laboratory that designs, deploys, breaks, verifies and ranks real checkout backends — built on evidence.",
     language: "Python",
     url: "https://github.com/udbhavnc7/DARWIN",
+    liveUrl: "https://udbhavnc7.github.io/DARWIN/",
     updated: "2026-11-20",
   },
   {
-    name: "neetcode-submissions",
-    description: "My NeetCode.io problem submissions.",
-    language: "Python",
-    url: "https://github.com/udbhavnc7/neetcode-submissions",
-    updated: "2026-10-25",
+    number: "06",
+    name: "Sanchay",
+    description:
+      "An open-source Android personal finance application for income, expenses, budgets, planned payments and financial goals.",
+    language: "Kotlin",
+    url: "https://github.com/udbhavnc7/Sanchay",
+    liveUrl: "https://sanchay-raib.onrender.com/",
+    updated: "2026-11-12",
+  },
+  {
+    number: "07",
+    name: "SJEC-ATLAS",
+    description:
+      "Indoor + outdoor campus map, wayfinding, shop/menu discovery and official department/staff directory for SJEC, Mangaluru.",
+    language: "TypeScript",
+    url: "https://github.com/udbhavnc7/SJEC-ATLAS",
+    liveUrl: "https://udbhavnc7.github.io/SJEC-ATLAS/",
+    updated: "2026-12-10",
   },
 ];
 

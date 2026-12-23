@@ -151,8 +151,8 @@ export default function About() {
               ))}
               <div className="mt-2 grid grid-cols-2 gap-3">
                 {[
-                  { label: "Projects shipped", value: "6+" },
-                  { label: "Hackathon podiums", value: "7" },
+                  { label: "Projects shipped", value: "4+" },
+                  { label: "Hackathon podiums", value: "3" },
                   { label: "National win", value: "1" },
                   { label: "Certifications", value: "2" },
                 ].map((stat) => (

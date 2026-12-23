@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import { fallbackRepos, profile, type Repo } from "../data/content";
 import ContributionGraph from "./ContributionGraph";
 import Reveal from "./Reveal";
@@ -15,32 +15,37 @@ const LANG_COLORS: Record<string, string> = {
   CSS: "#563d7c",
 };
 
-export function useRepos(limit = 6) {
+/** Keeps curated 2, 6, 7 entries (DARWIN, Sanchay, SJEC-ATLAS), enriched from GitHub API when online. */
+export function useRepos(limit = 3) {
   const [repos, setRepos] = useState<Repo[]>(fallbackRepos.slice(0, limit));
 
   useEffect(() => {
     let cancelled = false;
     fetch(
-      `https://api.github.com/users/${profile.githubUser}/repos?sort=updated&per_page=${limit}`
+      `https://api.github.com/users/${profile.githubUser}/repos?sort=updated&per_page=100`
     )
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("github"))))
       .then((data: Array<Record<string, string>>) => {
         if (cancelled || !Array.isArray(data) || data.length === 0) return;
-        setRepos(
+        const byName = new Map(
           data
-            .filter((r) => !r.fork)
-            .slice(0, limit)
-            .map((r) => ({
-              name: r.name,
-              description: r.description || "No description provided.",
-              language: r.language || "",
-              url: r.html_url,
-              updated: (r.updated_at || "").slice(0, 10),
-            }))
+            .filter((r) => !r.fork && r.name)
+            .map((r) => [r.name.toLowerCase(), r])
         );
+        const merged = fallbackRepos.map((item) => {
+          const live = byName.get(item.name.toLowerCase());
+          if (!live) return item;
+          return {
+            ...item,
+            description: live.description || item.description,
+            language: live.language || item.language,
+            updated: (live.updated_at || item.updated).slice(0, 10),
+          };
+        });
+        setRepos(merged.slice(0, limit));
       })
       .catch(() => {
-        /* keep the snapshot */
+        /* keep the curated snapshot */
       });
     return () => {
       cancelled = true;
@@ -53,12 +58,7 @@ export function useRepos(limit = 6) {
 export function RepoCard({ repo }: { repo: Repo }) {
   const dot = LANG_COLORS[repo.language] || "var(--t-accent)";
   return (
-    <a
-      href={repo.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[rgba(var(--t-accent-rgb),0.14)] bg-[rgba(var(--t-surface-b),0.72)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(var(--t-accent-rgb),0.4)]"
-    >
+    <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[rgba(var(--t-accent-rgb),0.14)] bg-[rgba(var(--t-surface-b),0.72)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(var(--t-accent-rgb),0.4)]">
       <div
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
@@ -66,41 +66,77 @@ export function RepoCard({ repo }: { repo: Repo }) {
             "radial-gradient(circle at 90% 0%, rgba(var(--t-accent-rgb),0.14), transparent 60%)",
         }}
       />
-      <div className="relative z-10 flex items-start justify-between gap-3">
+      <div className="relative z-10 flex items-center justify-between gap-3">
         <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--t-muted-dim)]">
-          Repository
+          {repo.number ? `${repo.number} · Repository` : "Repository"}
         </p>
-        <ArrowUpRight className="h-4 w-4 text-[var(--t-accent-deep)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--t-accent)]" />
+        <div className="flex items-center gap-2">
+          {repo.liveUrl && (
+            <a
+              href={repo.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${repo.name} live deployment`}
+              title="Live demo"
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-[rgba(var(--t-accent-rgb),0.3)] text-[var(--t-accent-light)] transition-colors hover:border-[var(--t-accent-light)] hover:bg-[rgba(var(--t-accent-rgb),0.14)]"
+            >
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          )}
+          <a
+            href={repo.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${repo.name} on GitHub`}
+            title="GitHub repository"
+            className="flex h-7 w-7 items-center justify-center rounded-full border border-[rgba(var(--t-accent-rgb),0.2)] text-[var(--t-accent-deep)] transition-colors hover:border-[var(--t-accent)] hover:text-[var(--t-accent)]"
+          >
+            <Github className="h-3.5 w-3.5" />
+          </a>
+        </div>
       </div>
 
       <div className="relative z-10 mt-6">
-        <p className="font-playfair text-base font-semibold text-[var(--t-cream-bright)] group-hover:text-[var(--t-accent)]">
+        <a
+          href={repo.liveUrl || repo.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-playfair inline-block text-base font-semibold text-[var(--t-cream-bright)] transition-colors group-hover:text-[var(--t-accent)]"
+        >
           {repo.name}
-        </p>
+        </a>
         <p className="mt-2 line-clamp-3 font-sans text-[11.5px] leading-relaxed text-[var(--t-muted)]">
           {repo.description}
         </p>
       </div>
 
-      <div className="relative z-10 mt-4 flex items-center gap-2">
-        {repo.language && (
+      <div className="relative z-10 mt-5 flex items-center justify-between gap-2">
+        {repo.language ? (
           <span className="flex items-center gap-1.5 font-mono text-[10px] text-[var(--t-muted-2)]">
-            <span
-              className="h-2 w-2 rounded-full"
-              style={{ background: dot }}
-            />
+            <span className="h-2 w-2 rounded-full" style={{ background: dot }} />
             {repo.language}
           </span>
+        ) : (
+          <span />
         )}
+        <a
+          href={repo.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--t-accent)] transition-opacity hover:opacity-80"
+        >
+          Code
+          <ArrowUpRight className="h-3 w-3" />
+        </a>
       </div>
-    </a>
+    </div>
   );
 }
 
 type Props = { showHeading?: boolean; limit?: number };
 
 export default function CodeChronicles({ showHeading = true, limit = 3 }: Props) {
-  const repos = useRepos(Math.max(6, limit));
+  const repos = useRepos(limit);
   const shown = repos.slice(0, limit);
 
   return (
@@ -120,9 +156,9 @@ export default function CodeChronicles({ showHeading = true, limit = 3 }: Props)
 
         <Reveal delay={60}>
           <p className="max-w-2xl font-sans text-sm leading-relaxed text-[var(--t-muted)]">
-            A running log of what I&apos;m building and studying — AI systems, full-stack
-            applications, mobile development and the data structures underneath. Every repo
-            here is a step, not a finished product.
+            A running log of what I&apos;m building and studying — backend experimentation,
+            mobile finance and campus wayfinding. Every repo here is a step, not a finished
+            product.
           </p>
         </Reveal>
 

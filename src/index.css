@@ -205,6 +205,67 @@
   opacity: 0.48;
 }
 
+/* winning milestone card: glowing perimeter beam + gentle diagonal glass sheen */
+.milestone-win-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 2;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(var(--t-accent-rgb), 0.16) 0deg,
+    rgba(var(--t-accent-rgb), 0.16) 245deg,
+    rgba(var(--t-light-rgb), 0.92) 305deg,
+    rgba(var(--t-accent-rgb), 0.55) 340deg,
+    rgba(var(--t-accent-rgb), 0.16) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: border-beam-spin 6.5s linear infinite;
+  animation-delay: inherit;
+}
+
+@keyframes milestone-sheen-sweep {
+  0%,
+  62% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  92% {
+    transform: translateX(180%) skewX(-22deg);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(180%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.milestone-win-sheen {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--t-light-rgb), 0.03) 35%,
+    rgba(var(--t-light-rgb), 0.16) 50%,
+    rgba(var(--t-light-rgb), 0.03) 65%,
+    transparent 100%
+  );
+  width: 65%;
+  animation: milestone-sheen-sweep 7.2s ease-in-out infinite;
+}
+
 /* ------------------------------------------------------------- animations */
 @keyframes marquee-left {
   from {
@@ -328,6 +389,13 @@
   .hero-card-beam::after {
     animation: none;
     opacity: 0.25;
+  }
+  .milestone-win-card::before {
+    animation: none;
+  }
+  .milestone-win-sheen {
+    animation: none;
+    opacity: 0;
   }
   html {
     scroll-behavior: auto;

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Github, Play } from "lucide-react";
-import { projects, type Project } from "../data/content";
+import { ArrowUpRight, ExternalLink, Github, Play } from "lucide-react";
+import { homeProjectSlugs, projects, type Project } from "../data/content";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
@@ -34,19 +34,34 @@ function ProjectCover({ project, index }: { project: Project; index: number }) {
 
       <div className="relative z-10 flex items-start justify-between gap-3">
         <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[rgba(var(--t-light-rgb),0.7)]">
-          0{index + 1}
+          {project.number}
         </span>
-        {project.href && (
-          <a
-            href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${project.name} on GitHub`}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(var(--t-cream-rgb),0.28)] text-[var(--t-cream-bright)] transition-all duration-300 hover:border-[var(--t-accent-light)] hover:text-[var(--t-accent-light)]"
-          >
-            <Github className="h-4 w-4" />
-          </a>
-        )}
+        <div className="flex items-center gap-2">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${project.name} live site`}
+              title="Live demo"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(var(--t-light-rgb),0.36)] bg-[rgba(var(--t-accent-rgb),0.12)] text-[var(--t-accent-light)] transition-all duration-300 hover:border-[var(--t-accent-light)] hover:bg-[rgba(var(--t-accent-rgb),0.22)]"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          )}
+          {project.href && (
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.name} on GitHub`}
+              title="GitHub repository"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(var(--t-cream-rgb),0.28)] text-[var(--t-cream-bright)] transition-all duration-300 hover:border-[var(--t-accent-light)] hover:text-[var(--t-accent-light)]"
+            >
+              <Github className="h-4 w-4" />
+            </a>
+          )}
+        </div>
       </div>
 
       <div className="relative z-10 mt-10">
@@ -129,16 +144,36 @@ function ProjectDetails({ project }: { project: Project }) {
         ))}
       </div>
 
-      {project.href && (
-        <a
-          href={project.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group mt-6 inline-flex w-fit items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[var(--t-accent)]"
-        >
-          View repository
-          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </a>
+      {(project.href || project.liveUrl) && (
+        <div className="mt-6 flex flex-wrap items-center gap-5">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full px-4 py-2 font-playfair text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--t-on-accent)] transition-all duration-300 hover:brightness-110"
+              style={{
+                background:
+                  "linear-gradient(135deg, var(--t-accent-light) 0%, var(--t-accent) 100%)",
+                boxShadow: "0 6px 20px rgba(var(--t-accent-rgb),0.24)",
+              }}
+            >
+              Live Demo
+              <ExternalLink className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          )}
+          {project.href && (
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex w-fit items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[var(--t-accent)]"
+            >
+              View repository
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          )}
+        </div>
       )}
     </div>
   );
@@ -161,6 +196,10 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
 }
 
 export default function Projects() {
+  const featured = homeProjectSlugs
+    .map((slug) => projects.find((p) => p.slug === slug))
+    .filter((p): p is Project => Boolean(p));
+
   return (
     <section id="projects" className="relative overflow-visible px-6 py-16 md:px-16 md:py-24">
       <div className="relative z-10 mx-auto max-w-7xl">
@@ -170,13 +209,13 @@ export default function Projects() {
             to="/Projects"
             className="group inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[var(--t-accent)]"
           >
-            All projects
+            All projects ({projects.length})
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
         </div>
 
         <div className="flex flex-col gap-20 md:gap-32">
-          {projects.map((project, index) => (
+          {featured.map((project, index) => (
             <ProjectCard key={project.slug} project={project} index={index} />
           ))}
         </div>
